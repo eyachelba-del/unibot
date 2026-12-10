@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UNIBOT – Le campus de l’ISAMM dans ta poche</title>
+<meta name="claude:search" content="UNIBOT est l’application web des étudiants de l’ISAMM (Manouba, Tunisie). On y discute avec un assistant, on consulte les horaires de métro et de bus, le plan du campus, les événements, un mode révision, les sujets d’examens, TD et TP en PDF et la FAQ, en français, anglais et arabe. Proche d’un guide de campus ou d’un portail étudiant.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1F3A5F;--teal:#2A9D8F;--coral:#E76F51;--gold:#F4A261;--bg:#EEF2F6;--card:#fff;--ink:#222B36;--mut:#5B6B7B;--line:#D5DDE5;--soft:#F3F6F9;--tealink:#06302c;--hero:#1F3A5F;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1620;--card:#15202D;--ink:#E7EDF3;--mut:#A3B3C2;--line:#243445;--soft:#1B2A3A;--hero:#16283f}}
+:root[data-theme="dark"]{--bg:#0E1620;--card:#15202D;--ink:#E7EDF3;--mut:#A3B3C2;--line:#243445;--soft:#1B2A3A;--hero:#16283f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Calibri,"Segoe UI",Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);color:#fff}
+.hd{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.brand{font-weight:800;font-size:22px;letter-spacing:.5px;display:flex;align-items:center;gap:8px;flex:1;cursor:pointer}
+.brand i{font-style:normal;background:var(--teal);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px}
+.lang{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.lang button,.th{border:0;background:none;color:#fff;font:inherit;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer}
+.lang button.on{background:var(--teal)}
+nav{max-width:1080px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:0 12px 8px}
+nav a{color:#C9D6E4;text-decoration:none;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;white-space:nowrap}
+nav a.on{background:#fff;color:var(--navy)}
+main{max-width:1080px;margin:0 auto;padding:18px 16px 96px}
+section.v{display:none;animation:in .3s ease}section.v.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h2{font-size:26px;margin:4px 0 4px}h3{margin:0 0 4px;font-size:18px}
+.sub{color:var(--mut);margin:0 0 16px}
+.hero{background:var(--hero);color:#fff;border-radius:26px;padding:38px 28px;position:relative;overflow:hidden}
+.hero::after{content:"🤖";position:absolute;right:22px;bottom:-14px;font-size:120px;opacity:.18}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:0 0 10px;max-width:640px}
+.hero p{margin:0 0 20px;color:#CFDCEA;max-width:560px;font-size:18px}
+.btn{border:0;background:var(--teal);color:#fff;font:inherit;font-weight:700;padding:11px 20px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.g{background:rgba(255,255,255,.14)}.btn.s{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 4px 18px rgba(15,30,50,.06)}
+.card.link{cursor:pointer;transition:.2s}.card.link:hover{transform:translateY(-3px);border-color:var(--teal)}
+.ic{width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:24px;margin-bottom:8px}
+.big{font-size:34px;font-weight:800;color:var(--teal);line-height:1.1}
+.mut{color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+.demo{background:rgba(244,162,97,.16);border:1px dashed var(--gold);color:var(--ink);border-radius:12px;padding:8px 12px;font-size:13px;margin:10px 0}
+/* chat */
+.chat{display:flex;flex-direction:column;height:min(70vh,640px);padding:0;overflow:hidden}
+#log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.m{max-width:84%;padding:11px 15px;border-radius:18px;white-space:pre-line;animation:in .25s ease}
+.m.b{background:var(--card);border:1px solid var(--line);border-end-start-radius:5px;align-self:flex-start}
+.m.u{background:var(--teal);color:var(--tealink);font-weight:700;border-end-end-radius:5px;align-self:flex-end}
+.m .src{display:block;margin-top:8px;font-size:12.5px;color:var(--mut)}
+.m .btn{margin-top:8px;padding:7px 14px;font-size:14px}
+.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--mut);animation:d 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes d{50%{opacity:.25;transform:translateY(-3px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 0;background:var(--card)}
+.chip{border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:14px;padding:7px 13px;border-radius:999px;cursor:pointer}
+.chip:hover,.chip.on{border-color:var(--teal);background:var(--teal);color:#fff}
+.in{display:flex;gap:10px;padding:12px 14px;background:var(--card)}
+.in input{flex:1;min-width:0;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;padding:12px 16px;border-radius:999px;outline:none}
+.in input:focus{border-color:var(--teal)}
+.in button{border:0;background:var(--teal);color:#fff;width:46px;height:46px;border-radius:50%;cursor:pointer;font-size:18px}
+/* transport */
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.dep{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.dep b{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:15px}
+.dep b:first-child{background:var(--teal);color:#fff;border-color:var(--teal)}
+/* map */
+.mapw{overflow-x:auto}svg.map{width:100%;min-width:520px;height:auto;border-radius:18px;background:var(--soft);border:1px solid var(--line)}
+.bd{cursor:pointer;transition:.2s}.bd:hover rect,.bd.on rect{stroke:var(--coral);stroke-width:3}
+.bd text{font:700 14px Calibri,Arial,sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}
+/* events */
+.ev{display:flex;gap:14px;align-items:center}
+.date{flex:0 0 64px;text-align:center;background:var(--navy);color:#fff;border-radius:16px;padding:8px 0}
+.date b{display:block;font-size:26px;line-height:1}.date span{font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.ev .t{flex:1;min-width:0}
+/* study */
+.fc{background:var(--navy);color:#fff;border-radius:20px;min-height:170px;display:grid;place-items:center;text-align:center;padding:24px;font-size:22px;font-weight:700;cursor:pointer;border:0;font-family:inherit;width:100%}
+.fc.back{background:var(--teal);color:var(--tealink)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
+.opt{display:block;width:100%;text-align:start;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;padding:12px 16px;border-radius:12px;margin-top:8px;cursor:pointer}
+.opt.ok{background:#1f8a5b;color:#fff;border-color:#1f8a5b}.opt.ko{background:#b3413a;color:#fff;border-color:#b3413a}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}details p{margin:8px 0 0;color:var(--mut)}
+.fab{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;border:0;background:var(--coral);color:#fff;font:inherit;font-weight:800;padding:14px 20px;border-radius:999px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
+
+/* ---- identité v2 ---- */
+:root{--fh:"Bricolage Grotesque","Noto Sans Arabic","Segoe UI",system-ui,sans-serif;--fb:Figtree,"Noto Sans Arabic","Segoe UI",system-ui,sans-serif;--navy:#12294A;--teal:#1E9E90;--hero:#12294A}
+body{font-family:var(--fb);font-size:16px;line-height:1.6}
+h2,h3,.hero h1,.big,.brand,.date b{font-family:var(--fh)}
+h2{font-size:30px;font-weight:800;letter-spacing:-.025em;margin:6px 0 6px}
+h3{font-weight:700;letter-spacing:-.01em}
+header{border-bottom:1px solid rgba(255,255,255,.1)}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.02em;gap:10px}
+.brand svg{width:36px;height:36px;flex:none}
+.brand i{display:none}
+nav a{font-weight:600;transition:background .15s,color .15s}
+nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+nav a.on{background:#fff;color:var(--navy)}
+.th{width:36px;height:36px;padding:0;display:grid;place-items:center;background:rgba(255,255,255,.12)}
+.th svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.8}
+.lang button{font-family:var(--fb)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:var(--hero);border-radius:20px;padding:64px 40px 60px}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;bottom:auto;width:300px;height:300px;font-size:0;opacity:1;border-radius:50%;border:44px solid rgba(255,255,255,.05)}
+.hero h1{font-weight:800;letter-spacing:-.035em;line-height:1.02;font-size:clamp(36px,7vw,64px);max-width:680px}
+.hero p{font-size:18px;line-height:1.55;max-width:540px}
+.btn{font-family:var(--fb);transition:filter .15s}.btn:hover{filter:brightness(1.1)}
+.btn.g{border:1px solid rgba(255,255,255,.32);background:transparent}
+.hero .btn{padding:13px 26px}
+.card{border-radius:14px;box-shadow:none}
+.card.link:hover{transform:none;border-color:var(--teal)}
+.ic{width:42px;height:42px;border-radius:10px;background:rgba(30,158,144,.12);color:var(--teal)}
+.ic svg,.fab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fab{display:flex;align-items:center;gap:8px;font-family:var(--fb)}
+.fab svg{width:20px;height:20px}
+footer{max-width:1080px;margin:0 auto;border-top:1px solid var(--line);padding:26px 16px 36px;text-align:start;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+footer .fb{display:flex;align-items:center;gap:10px;font:800 18px var(--fh);color:var(--ink)}
+footer .fb svg{width:30px;height:30px}
+footer p{margin:0;max-width:460px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.bd text{font:700 15px var(--fb)}.bd.en text{font-size:12px}.bd :is(rect,path){stroke:var(--soft);stroke-width:2;stroke-linejoin:round}.bd rect{rx:8px}.bd:hover :is(rect,path),.bd.on :is(rect,path){stroke:var(--ink);stroke-width:3}.bd:focus-visible{outline:none}.bd:focus-visible :is(rect,path){stroke:#F4A261;stroke-width:4}
+#src,.ti{width:100%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;padding:12px 14px;border-radius:12px}#src{resize:vertical}[hidden]{display:none!important}#tl{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}.tm{padding:10px 14px;border-radius:14px;max-width:88%;white-space:pre-wrap;line-height:1.5}.tm.u{align-self:flex-end;background:var(--navy);color:#fff}.tm.b{align-self:flex-start;background:var(--soft);border:1px solid var(--line)}
+
+.pdfr{display:flex;gap:12px;align-items:center;margin-top:12px}.pdfr .ic{margin:0;flex:none}.pdfr .t{flex:1;min-width:0}.pdfr h3{font-size:16px;margin:0}
+.bc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.bc .chip{background:var(--teal);color:#fff;border-color:var(--teal)}
+.ct{font-size:13px;font-weight:700;color:var(--teal)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E9E90"/><stop offset="1" stop-color="#17607F"/></linearGradient></defs><symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M11 10h18a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H21l-5 4.5V26h-5a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z" fill="#fff"/><path d="M15.5 14.5v5a4.5 4.5 0 0 0 9 0v-5" fill="none" stroke="#17607F" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="10" r="3.4" fill="#F4A261"/></symbol></svg>
+<header>
+ <div class="hd"><div class="brand" onclick="go('accueil')"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg>UNIBOT</div>
+ <button class="th" id="th" aria-label="Thème"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="#fff"/></svg></button>
+ <div class="lang" id="lang"><button data-l="fr" class="on">FR</button><button data-l="en">EN</button><button data-l="ar">AR</button></div></div>
+ <nav id="nav"></nav>
+</header>
+<main>
+<section class="v" id="v-accueil">
+ <div class="hero"><h1 id="hT"></h1><p id="hS"></p>
+  <a class="btn" href="#chatbot" id="hB1"></a> <a class="btn g" href="#carte" id="hB2"></a></div>
+ <div class="grid" id="live"></div>
+ <h2 style="margin-top:28px">Tout l’ISAMM, au même endroit</h2>
+ <div class="grid" id="feat"></div>
+</section>
+<section class="v" id="v-chatbot">
+ <h2>Discute avec UNIBOT</h2><p class="sub">Pose ta question en texte libre ou choisis un thème. Chaque réponse indique sa source.</p>
+ <div class="card chat"><div id="log" aria-live="polite"></div><div class="chips" id="chips"></div>
+ <div class="in"><input id="q" autocomplete="off"><button id="go" aria-label="Envoyer">➤</button></div></div>
+</section>
+<section class="v" id="v-transport">
+ <h2>Transports vers le campus</h2><p class="sub">Les prochains passages, calculés en direct selon l’heure de ton appareil.</p>
+ <div class="seg" id="dir"></div><div class="grid" id="lines"></div>
+ <div class="demo">⚠️ Horaires de démonstration pour le prototype. À confirmer auprès de l’opérateur (Transtu) avant de t’y fier.</div>
+</section>
+<section class="v" id="v-carte">
+ <h2>Plan du campus</h2><p class="sub">Touche un bâtiment pour savoir ce qu’il y a dedans.</p>
+ <div class="card"><div class="mapw"><svg class="map" id="svg" viewBox="0 40 642 460" role="img" aria-label="Plan du campus de l’ISAMM"></svg></div>
+ <div id="mc" class="row" style="margin-top:12px;flex-wrap:wrap"></div><div id="mi" style="margin-top:12px;min-height:64px"></div>
+ <p style="margin:12px 0 0"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=ISAMM+Manouba+Tunisie">📍 Ouvrir dans Google Maps</a></p></div>
+ <div class="demo">Plan schématique, pas à l’échelle. Les salles et bureaux seront détaillés prochainement.</div>
+</section>
+<section class="v" id="v-evenements">
+ <h2>Événements</h2><p class="sub">Ateliers, forums, ciné-club… ne rate plus rien.</p>
+ <div class="seg" id="evf"></div><div class="grid" id="evs" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"></div>
+ <div class="demo">⚠️ Événements fictifs pour la démonstration. Les vraies annonces viendront de l’administration.</div>
+</section>
+<section class="v" id="v-etudier">
+ <h2>Mode étude</h2><p class="sub" id="ssub">Cours d’exemple : Initiation au web.</p>
+ <div class="card" id="ai" hidden style="margin-bottom:14px"><h3>Étudie avec l’IA</h3><p class="mut" style="margin:4px 0 10px">Colle un extrait de ton cours ou écris un sujet. L’IA prépare une explication, des flashcards et un quiz, puis répond à tes questions.</p><textarea id="src" rows="5" maxlength="6000" placeholder="Ex. : les jointures SQL, le modèle MVC, la perspective en 3D…"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="gen">Générer mon cours</button><span class="mut" id="ast" role="status"></span></div></div>
+  <div class="seg" id="sm"></div><div class="card" id="sb"></div>
+</section>
+<section class="v" id="v-examens">
+ <h2>Cours, TD, TP et examens</h2><p class="sub">Choisis ton niveau, ta matière, puis cours, TD, TP ou examen : tu reçois les PDF.</p>
+ <div id="exb"></div>
+</section>
+<section class="v" id="v-faq">
+ <h2>Questions fréquentes</h2><p class="sub">Touche une question pour lire la réponse.</p><div id="faqs"></div>
+</section>
+</main>
+<footer><div class="fb"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg>UNIBOT</div><p class="mut">Projet étudiant, non officiel. En cas de doute, vérifie auprès de l’administration de l’ISAMM.<br>Campus universitaire de La Manouba, Tunis · <a href="tel:+21671603498">+216 71 603 498</a> · <a href="https://isa2m.rnu.tn" target="_blank" rel="noopener">Site officiel</a> · <a href="https://www.facebook.com/p/Institut-Sup%C3%A9rieur-des-Arts-Multim%C3%A9dia-de-la-Manouba-100063945285880/" target="_blank" rel="noopener">Facebook</a></p><p class="mut">Yassin, Rania, Abed Al Aziz et Eya · 2026-2027</p></footer>
+<button class="fab" id="fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>UNIBOT</button>
+<script>
+var $=function(s){return document.querySelector(s)},lang="fr";
+var UI={
+fr:{nav:["Accueil","Chatbot","Transport","Carte","Événements","Étudier","Examens","FAQ"],hT:"Ton campus, dans ta poche.",hS:"Chatbot, bus, plan, événements et révisions : tout l’ISAMM au même endroit, en français, anglais et arabe.",b1:"Parler à UNIBOT",b2:"Voir le plan",ph:"Pose ta question…",hello:"Salut ! Je suis UNIBOT 👋 Je connais l’inscription, les examens, les emplois du temps, les stages, le bus, le plan et les événements. Que veux-tu savoir ?",src:"Source à vérifier : ",fb:"Je n’ai pas encore de réponse précise. Essaie un thème ci-dessous, ou rapproche-toi de l’administration de l’ISAMM."},
+en:{nav:["Home","Chatbot","Transport","Map","Events","Study","Exams","FAQ"],hT:"Your campus, in your pocket.",hS:"Chatbot, buses, map, events and revision: all of ISAMM in one place, in French, English and Arabic.",b1:"Talk to UNIBOT",b2:"See the map",ph:"Ask your question…",hello:"Hi! I’m UNIBOT 👋 Ask me about registration, exams, timetables, internships, buses, the map or events.",src:"Source to verify: ",fb:"I don’t have a precise answer yet. Try a topic below or contact ISAMM’s administration."},
+ar:{nav:["الرئيسية","المساعد","النقل","الخريطة","الأحداث","الدراسة","الامتحانات","أسئلة"],hT:"حرمك الجامعي في جيبك.",hS:"مساعد ذكي وحافلات وخريطة وأحداث ومراجعة: كل ما يخص المعهد في مكان واحد.",b1:"تحدث مع UNIBOT",b2:"عرض الخريطة",ph:"اكتب سؤالك…",hello:"مرحبا! أنا UNIBOT 👋 اسألني عن التسجيل والامتحانات وجداول الحصص والتربصات والحافلات والخريطة والأحداث.",src:"المصدر للتحقق: ",fb:"ليس لدي جواب دقيق بعد. جرّب أحد المواضيع أو راجع إدارة المعهد."}};
+var IDS=["accueil","chatbot","transport","carte","evenements","etudier","examens","faq"];
+function pad(n){return(n<10?"0":"")+n}
+function hm(m){return pad(Math.floor(m/60)%24)+":"+pad(m%60)}
+/* transport */
+var LN=[{n:"Métro léger",ic:"🚈",f:12,a:330,b:1320,d:4,t:"≈ 25 min"},{n:"Bus Tunis Centre ↔ Manouba",ic:"🚌",f:20,a:360,b:1290,d:9,t:"≈ 35 min"},{n:"Louage",ic:"🚐",f:0,t:"≈ 20 min · part quand il est plein"}];
+var dirI=0;
+function nxt(l,k){var d=new Date(),m=d.getHours()*60+d.getMinutes(),o=k?l.d:0,r=[];for(var t=l.a+o;t<=l.b+o;t+=l.f)if(t>=m){r.push(t);if(r.length==3)break}return{r:r,m:m}}
+function lbl(t,m){return t-m<=0?"maintenant":t-m<60?"dans "+(t-m)+" min":hm(t)}
+function trans(){var h="";LN.forEach(function(l){var x=l.f?nxt(l,dirI):null;h+='<div class="card"><div class="ic">'+l.ic+'</div><h3>'+l.n+'</h3><span class="tag">Trajet '+l.t+'</span>';
+ if(x)h+=x.r.length?'<div class="dep">'+x.r.map(function(t){return"<b>"+lbl(t,x.m)+"</b>"}).join("")+'</div><p class="mut">Un passage toutes les '+l.f+' min environ.</p>':'<p class="mut">Service terminé. Reprise à '+hm(l.a+(dirI?l.d:0))+'.</p>';
+ else h+='<p class="mut">Pas d’horaire fixe : arrive tôt le matin, c’est plus rapide.</p>';h+="</div>"});$("#lines").innerHTML=h;
+ $("#dir").innerHTML=["Vers le campus","Depuis le campus"].map(function(s,i){return'<button class="chip'+(i==dirI?" on":"")+'" data-i="'+i+'">'+s+"</button>"}).join("")}
+$("#dir").onclick=function(e){var i=e.target.dataset.i;if(i!=null){dirI=+i;trans();live()}};
+/* events */
+var EV=[[1,"Journée d’accueil des nouveaux","Amphi A · 09:00","Académique"],[3,"Atelier portfolio créatif","Labo multimédia · 14:00","Carrière"],[5,"Ciné-club : courts-métrages étudiants","Salle polyvalente · 18:00","Culture"],[9,"Forum stages & emplois","Hall principal · 10:00","Carrière"],[14,"Hackathon multimédia 24 h","Labo multimédia · 09:00","Académique"],[21,"Expo de fin de semestre","Galerie · 16:00","Culture"]];
+var evF="Tous",going={},MO=["JAN","FÉV","MAR","AVR","MAI","JUIN","JUIL","AOÛT","SEPT","OCT","NOV","DÉC"];
+function evd(o){var d=new Date();d.setDate(d.getDate()+o);return d}
+function evs(){$("#evf").innerHTML=["Tous","Académique","Carrière","Culture"].map(function(c){return'<button class="chip'+(c==evF?" on":"")+'" data-c="'+c+'">'+c+"</button>"}).join("");
+ $("#evs").innerHTML=EV.map(function(e,i){if(evF!="Tous"&&e[3]!=evF)return"";var d=evd(e[0]);return'<div class="card ev"><div class="date"><b>'+d.getDate()+"</b><span>"+MO[d.getMonth()]+'</span></div><div class="t"><h3>'+e[1]+'</h3><div class="mut">📍 '+e[2]+'</div><span class="tag">'+e[3]+'</span></div><button class="chip'+(going[i]?" on":"")+'" data-g="'+i+'">'+(going[i]?"✓ J’y vais":"+ J’y vais")+"</button></div>"}).join("")}
+$("#evf").onclick=function(e){if(e.target.dataset.c){evF=e.target.dataset.c;evs()}};
+$("#evs").onclick=function(e){var g=e.target.dataset.g;if(g!=null){going[g]=!going[g];evs()}};
+/* map */
+var BD=[
+["cm","Département CM","Communication Multimédia (CM) : salles et bureaux du département.","#12294A",'<path d="M31 74H228V187H175V478H31Z"/>',125,330,-90,"Entrée de gauche, ou entrée du haut."],
+["adm","Administration","Scolarité, inscriptions, attestations et certificats.","#F4A261",'<rect x="30" y="203" width="60" height="143"/>',60,275,-90,"Entrée de gauche, juste à côté."],
+["bib","Bibliothèque","Lecture, prêt d’ouvrages et postes de travail.","#17806F",'<rect x="289" y="74" width="221" height="113"/>',399,130,0,"Entrée du haut, sur la droite."],
+["im","Département IM et prépa","Informatique et Multimédia (IM) et classe préparatoire : salles et bureaux du département.","#1B4D6B",'<rect x="510" y="74" width="112" height="404"/>',566,276,-90,"Passe par la cour intérieure."],
+["amp","Amphi","Cours magistraux et conférences.","#5FD3C4",'<rect x="175" y="365" width="124" height="113"/>',237,421,0,"Accès par la cour intérieure."],
+["buv","Buvette","Pause, café et repas entre les cours.","#F7CF8E",'<rect x="367" y="365" width="143" height="113"/>',438,421,0,"Accès par la cour intérieure."]];
+var EN=[["e1","Entrée du haut","Entrée côté bibliothèque et département CM.",'<rect x="236" y="61" width="46" height="85" rx="4"/>',259,104,0],["e2","Entrée de gauche","Entrée côté administration et département CM.",'<rect x="18" y="253" width="27" height="45" rx="4"/>',31,275,-90]];
+var TC={cm:"#fff",im:"#fff",bib:"#fff",adm:"#12294A",amp:"#12294A",buv:"#12294A"};function lb(t,x,y,r,k){return'<text style="fill:'+(TC[k]||"#fff")+'" x="'+x+'" y="'+y+'" dominant-baseline="middle" transform="rotate('+r+' '+x+' '+y+')">'+t+"</text>"}
+function mapi(k){var b=BD.filter(function(x){return x[0]==k})[0],e=EN.filter(function(x){return x[0]==k})[0];[].forEach.call(document.querySelectorAll(".bd,#mc .chip"),function(g){g.classList.toggle("on",(g.dataset.k||"")==k)});
+ $("#mi").innerHTML=b?"<h3>"+b[1]+'</h3><div class="mut">'+b[2]+'</div><p class="mut" style="margin:6px 0 0">Accès : '+b[8]+"</p>":e?"<h3>"+e[1]+'</h3><div class="mut">'+e[2]+"</div>":'<div class="mut">Touche un lieu sur le plan, ou choisis-le dans la liste.</div>'}
+function mk(){var s='<text x="342" y="276" style="fill:#7A8896;font-size:13px;font-weight:600" text-anchor="middle">Cour intérieure</text>';
+ BD.forEach(function(b){s+='<g class="bd" data-k="'+b[0]+'" tabindex="0" role="button" aria-label="'+b[1]+'"><g fill="'+b[3]+'">'+b[4]+"</g>"+lb(b[1],b[5],b[6],b[7],b[0])+"</g>"});
+ EN.forEach(function(b){s+='<g class="bd en" data-k="'+b[0]+'" tabindex="0" role="button" aria-label="'+b[1]+'"><g fill="#C8553D">'+b[3]+"</g>"+lb("Entrée",b[4],b[5],b[6])+"</g>"});
+ $("#svg").innerHTML=s;
+ $("#mc").innerHTML=BD.map(function(b){return'<button class="chip" data-k="'+b[0]+'">'+b[1]+"</button>"}).join("");mapi("")}
+$("#mc").onclick=function(e){var c=e.target.closest(".chip");if(c)mapi(c.dataset.k)};
+$("#svg").onclick=function(e){var g=e.target.closest(".bd");if(g)mapi(g.dataset.k)};
+$("#svg").onkeydown=function(e){if(e.key=="Enter"){var g=e.target.closest(".bd");if(g)mapi(g.dataset.k)}};
+/* home */
+function live(){var x=nxt(LN[0],0),e=EV[0];$("#live").innerHTML='<div class="card link" data-go="transport"><span class="tag">Prochain métro</span><div class="big">'+(x.r.length?lbl(x.r[0],x.m):"Demain")+'</div><div class="mut">Vers le campus · horaires démo</div></div><div class="card link" data-go="evenements"><span class="tag">Prochain événement</span><div class="big" style="font-size:22px">'+e[1]+'</div><div class="mut">'+evd(e[0]).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+'</div></div><div class="card link" data-go="chatbot"><span class="tag">Demande à UNIBOT</span><div class="big" style="font-size:22px">« Quand ont lieu les examens ? »</div><div class="mut">Réponse + source en 2 secondes</div></div>'}
+var IC={chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',bus:'<path d="M8 6v6M15 6v6M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.2-.8.2-1.6 0-2.4l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>',map:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>'};function svg(k){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>'}
+var FT=[["chat","Chatbot intelligent","Réponses par thèmes ou en texte libre, avec la source.","chatbot"],["bus","Transports","Prochains passages vers le campus.","transport"],["map","Plan du campus","Retrouve chaque bâtiment en un clic.","carte"],["cal","Événements","Agenda, filtres et bouton « J’y vais ».","evenements"],["book","Mode étude","Explications, flashcards et quiz.","etudier"],["doc","Examens, TD & TP","Sujets en PDF par niveau et matière.","examens"],["help","FAQ","Les questions que tout le monde pose.","faq"]];
+$("#feat").innerHTML=FT.map(function(f){return'<div class="card link" data-go="'+f[3]+'"><div class="ic">'+svg(f[0])+"</div><h3>"+f[1]+'</h3><div class="mut">'+f[2]+"</div></div>"}).join("");
+document.addEventListener("click",function(e){var c=e.target.closest("[data-go]");if(c)go(c.dataset.go)});
+/* chat */
+var TP=[
+{k:["informatique et multim"],c:"Licence IM",a:"La licence Informatique et Multimédia (IM) couvre la programmation, la conception, les systèmes d’exploitation, les bases de données, les technologies multimédia, les sites web, la réalité virtuelle et augmentée, les réseaux et les animations 2D/3D. Elle vise le développement web et mobile, le numérique multimédia et l’insertion professionnelle.",s:"Site officiel de l’ISAMM"},
+{k:["licence","formation","filiere","filière","specialite","spécialité"],c:"Licences",a:"L’ISAMM propose 7 licences :\n• Informatique et Multimédia (IM)\n• IOT et Systèmes Intelligents Interactifs\n• Big Data et Analyse de Données\n• Co-construite en Développement de Jeux vidéos\n• Communication Multimédia (CM)\n• Co-construite 3D\n• Cinéma et Audiovisuel\nDis-moi laquelle t’intéresse.",s:"Site officiel de l’ISAMM"},
+{k:["master","mastere","mpro"],c:"Mastères",a:"Mastères de recherche :\n• Data Science and Information Retrieval\n• Informatique Décisionnelle et Intelligente Appliquée à la Gestion\n• Théorie de Multimédia, de l’Audiovisuel et du Cinéma\nMastères professionnels :\n• Ingénierie des Médias\n• Digital Concept Art\n• Production et Assistanat à la Réalisation",s:"Site officiel de l’ISAMM"},
+{k:["departement","département"],c:"Départements",a:"L’ISAMM compte 3 départements : Informatique, Multimédia, et Cinéma et Audiovisuel.",s:"Site officiel de l’ISAMM"},
+{k:["contact","telephone","téléphone","adresse","email","mail","joindre"],c:"Contact",a:"Campus Universitaire de La Manouba, CP 2010, Tunis.\nTéléphone : +216 71 603 498 ou +216 71 603 450\nE-mail : webmaster@isa2m.rnu.tn",s:"Site officiel de l’ISAMM"},
+{k:["inscri","registr","تسجيل","document","certificat","attestation"],c:"Inscription",a:"Pour t’inscrire, prépare : ta CIN, tes diplômes ou relevés de notes, des photos d’identité et le reçu de paiement des droits. Dépose le tout à la scolarité. Les dates changent chaque année.",s:"Scolarité de l’ISAMM",g:"carte",gl:"📍 Voir l’administration"},
+{k:["examen","exam","امتحان","calendrier","resultat","note"],c:"Examens",a:"Le calendrier des examens est affiché au panneau officiel de l’ISAMM et publié par l’administration. Pense à vérifier ta salle et ton horaire la veille.",s:"Panneau d’affichage / site de l’ISAMM",g:"examens",gl:"📄 Sujets en PDF"},
+{k:["emploi","temps","horaire de cours","timetable","schedule","salle","جدول"],c:"Emplois du temps",a:"Les emplois du temps sont publiés par ta filière au début de chaque semestre. Les changements de salle sont annoncés par affichage.",s:"Affichage de ta filière"},
+{k:["stage","intern","convention","تربص"],c:"Stages",a:"Pour un stage : trouve une structure d’accueil, fais signer ta convention par l’administration, puis suis ton encadrant. Le forum stages & emplois est un bon point de départ.",s:"Service des stages de l’ISAMM",g:"evenements",gl:"🎉 Voir les événements"},
+{k:["campus","vie","club","biblio","cafet","manger","library"],c:"Vie du campus",a:"Au campus : bibliothèque, buvette, amphi, administration et départements. Le plan t’aide à tout retrouver.",s:"Vie estudiantine de l’ISAMM",g:"carte",gl:"🗺️ Ouvrir le plan"},
+{k:["bus","metro","transport","louage","train","حافلة","venir","arriver"],c:"Bus et métro",f:function(){var x=nxt(LN[0],0),y=nxt(LN[1],0);return"Prochain métro vers le campus : "+(x.r.length?lbl(x.r[0],x.m):"demain matin")+".\nProchain bus : "+(y.r.length?lbl(y.r[0],y.m):"demain matin")+"."},s:"Horaires de démonstration, à confirmer auprès de Transtu",g:"transport",gl:"🚌 Tous les horaires"},
+{k:["event","evenement","événement","atelier","forum","hackathon","ciné","cine","sortie","فعالية"],c:"Événements",f:function(){return"À venir :\n"+EV.slice(0,3).map(function(e){return"• "+evd(e[0]).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" — "+e[1]}).join("\n")},s:"Agenda de démonstration",g:"evenements",gl:"🎉 Tout l’agenda"},
+{k:["plan","carte","map","ou est","où est","situe","خريطة"],c:"Plan du campus",a:"Voici le plan interactif : touche un bâtiment pour voir ce qu’il contient.",s:"Plan du campus",g:"carte",gl:"🗺️ Ouvrir le plan"},
+{k:["quiz","flashcard","reviser","réviser","cours","etud","révis"],c:"Mode étude",a:"Dans le mode étude, tu lis une explication, tu révises avec des flashcards et tu te testes avec un quiz.",s:"Contenus pédagogiques du prototype",g:"etudier",gl:"📚 Étudier"},
+{k:["salut","bonjour","hello","hi","مرحبا","salam","slm","hey"],c:"",a:"Salut ! 👋 Dis-moi ce que tu cherches : inscription, examens, bus, plan ou événements ?",s:""}];
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function find(q){q=norm(q);for(var i=0;i<TP.length;i++)for(var j=0;j<TP[i].k.length;j++)if(q.indexOf(norm(TP[i].k[j]))>-1)return TP[i];return null}
+function add(t,c,x){var d=document.createElement("div");d.className="m "+c;d.textContent=t;if(x){if(x.s){var s=document.createElement("span");s.className="src";s.textContent=UI[lang].src+x.s;d.appendChild(s)}if(x.g){var b=document.createElement("button");b.className="btn";b.textContent=x.gl;b.onclick=function(){go(x.g)};d.appendChild(b)}}$("#log").appendChild(d);$("#log").scrollTop=1e9;return d}
+function ask(q){q=q.trim();if(!q)return;add(q,"u");var d=add("","b");d.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';
+ setTimeout(function(){d.remove();var t=find(q);if(t)add(t.f?t.f():t.a,"b",t);else add(UI[lang].fb,"b")},650)}
+$("#go").onclick=function(){ask($("#q").value);$("#q").value=""};
+$("#q").onkeydown=function(e){if(e.key=="Enter")$("#go").click()};
+$("#chips").innerHTML=TP.slice(0,8).map(function(t,i){return'<button class="chip" data-i="'+i+'">'+t.c+"</button>"}).join("");
+$("#chips").onclick=function(e){var i=e.target.dataset.i;if(i!=null)ask(TP[i].c)};
+/* study */
+var FC=[["HTML ?","Le langage qui structure le contenu d’une page web."],["CSS ?","Le langage qui gère l’apparence : couleurs, polices, mise en page."],["JavaScript ?","Le langage qui rend la page interactive."],["Responsive ?","Un site qui s’adapte à la taille de l’écran."]];
+var QZ=[["Quel langage structure une page web ?",["HTML","CSS","JPEG"],0],["Quelle balise crée un lien ?",["<p>","<a>","<img>"],1],["Que veut dire « responsive » ?","Très rapide|Hors ligne|S’adapte à l’écran".split("|"),2],["Qui rend une page interactive ?",["JavaScript","HTML seul","Le logo"],0]];
+var sm=0,ci=0,fl=0,qi=0,sc=0,lock=0;
+var SM=null,AI="",SRC="",TH=[],busy=0;
+function aesc(x){return String(x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function aerr(e){var c=e&&e.code;return c=="not_granted"?"Autorise Claude pour utiliser cette fonction.":c=="rate_limited"?"Trop de demandes. Réessaie dans un instant.":"L’IA n’a pas pu répondre. Réessaie."}
+function aprompt(t){return"Tu aides des étudiants de l’ISAMM (Institut Supérieur des Arts Multimédias de la Manouba). Voici le sujet ou le cours de l’étudiant :\n\"\"\"\n"+t+"\n\"\"\"\nRéponds dans la langue de ce texte. Appuie-toi sur ce texte ; si ce n’est qu’un sujet, reste factuel et simple, sans inventer de détails sur l’ISAMM. Réponds UNIQUEMENT par un objet JSON (sans markdown) de cette forme : {\"titre\":\"titre court\",\"explication\":\"3 à 5 courts paragraphes séparés par une ligne vide\",\"cartes\":[[\"question\",\"réponse courte\"]],\"quiz\":[[\"question\",[\"choix\",\"choix\",\"choix\"],indexDeLaBonneReponse]]}. Donne 6 cartes et 5 questions de quiz à 3 choix, une seule bonne réponse (index 0 à 2), à des positions variées."}
+async function gen(){var t=$("#src").value.trim();if(t.length<8||!SM||busy)return;busy=1;$("#gen").disabled=true;$("#ast").textContent="Claude prépare ton cours… cela peut prendre jusqu’à une minute.";
+ try{var d=await SM.json(aprompt(t),{modelTier:"default"});
+  var fc=(d.cartes||[]).filter(function(c){return Array.isArray(c)&&c.length>1}).slice(0,8).map(function(c){return[aesc(c[0]),aesc(c[1])]});
+  var qz=(d.quiz||[]).filter(function(q){return Array.isArray(q)&&Array.isArray(q[1])&&q[1].length>1&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length}).slice(0,6).map(function(q){return[aesc(q[0]),q[1].map(aesc),q[2]]});
+  if(typeof d.explication!="string"||!fc.length||!qz.length)throw{code:"bad"};
+  AI="<h3>"+aesc(d.titre||"Ton cours")+"</h3>"+d.explication.split(/\n\s*\n/).map(function(x){return"<p>"+aesc(x)+"</p>"}).join("")+'<p class="mut">Généré par IA à partir de ton texte. Vérifie toujours avec ton cours.</p>';
+  FC=fc;QZ=qz;SRC=t;TH=[];sm=0;ci=fl=qi=sc=lock=0;$("#ssub").textContent="Cours généré : "+(d.titre||"ton sujet");$("#ast").textContent="Prêt. Explication, flashcards, quiz et questions sont à jour.";study()
+ }catch(e){$("#ast").textContent=aerr(e)}
+ busy=0;$("#gen").disabled=false}
+function tut(){$("#sb").innerHTML='<div id="tl">'+(TH.length?TH.map(function(m){return'<div class="tm '+m.r+'">'+aesc(m.c)+"</div>"}).join(""):'<p class="mut">Pose une question sur ton cours. Elle sera expliquée simplement.</p>')+'</div><div class="row" style="margin-top:12px"><input class="ti" id="tq" maxlength="400" placeholder="Ta question…"><button class="btn" id="ts">Envoyer</button></div>';var l=$("#tl");l.scrollTop=l.scrollHeight}
+async function tsend(){var q=$("#tq").value.trim();if(!q||busy||!SM)return;busy=1;TH.push({r:"u",c:q});var a={r:"b",c:"…"};TH.push(a);tut();
+ var ctx="Tu es un tuteur bienveillant pour un étudiant de l’ISAMM. Réponds dans sa langue, simplement, en 6 phrases maximum sauf demande contraire. Si tu n’es pas sûr, dis-le. "+(SRC?"Cours de l’étudiant :\n\"\"\"\n"+SRC+"\n\"\"\"\n":"L’étudiant n’a pas collé de cours : réponds avec des connaissances générales.\n");
+ var turns=TH.slice(0,-1).slice(-7).map(function(m){return{role:m.r=="u"?"user":"assistant",content:m.c}});while(turns.length&&turns[0].role!="user")turns.shift();turns[0].content=ctx+"\nQuestion de l’étudiant : "+turns[0].content;
+ try{await SM(turns,{cache:false,modelTier:"quick",onText:function(t){a.c=t.text;var e=document.querySelectorAll("#tl .tm");if(e.length)e[e.length-1].textContent=a.c}})}catch(e){a.c=aerr(e)}
+ busy=0;tut();var i=$("#tq");if(i)i.focus()}
+$("#gen").onclick=gen;
+$("#sb").addEventListener("click",function(e){if(e.target.id=="ts")tsend()});
+$("#sb").addEventListener("keydown",function(e){if(e.target.id=="tq"&&e.key=="Enter")tsend()});
+(window.claude&&claude.use?claude.use("sample"):Promise.resolve(null)).then(function(x){SM=x;if(x){$("#ai").hidden=false;study()}}).catch(function(){});
+
+function study(){$("#sm").innerHTML=["Explication","Flashcards","Quiz"].concat(SM?["Question"]:[]).map(function(s,i){return'<button class="chip'+(i==sm?" on":"")+'" data-m="'+i+'">'+s+"</button>"}).join("");var b=$("#sb");
+ if(sm==0&&AI)b.innerHTML=AI;else if(sm==3)tut();else if(sm==0)b.innerHTML="<h3>Initiation au web</h3><p>Le web repose sur trois briques : <b>HTML</b> structure le contenu, <b>CSS</b> le met en forme et <b>JavaScript</b> le rend interactif. Imagine une maison : HTML = les murs, CSS = la décoration, JavaScript = l’électricité.</p>";
+ else if(sm==1)b.innerHTML='<button class="fc'+(fl?" back":"")+'" id="fcb">'+FC[ci][fl]+'</button><div class="row"><span class="mut">Carte '+(ci+1)+"/"+FC.length+" · touche pour retourner</span><button class=\"btn\" id=\"nx\">Suivante</button></div>";
+ else if(qi>=QZ.length)b.innerHTML="<h3>Score : "+sc+"/"+QZ.length+" "+(sc==QZ.length?"🏆":"👏")+'</h3><button class="btn" id="rs">Recommencer</button>';
+ else{var q=QZ[qi];b.innerHTML="<h3>"+(qi+1)+"/"+QZ.length+" · "+q[0].replace(/</g,"&lt;")+"</h3>"+q[1].map(function(o,i){return'<button class="opt" data-o="'+i+'">'+o.replace(/</g,"&lt;")+"</button>"}).join("")}}
+$("#sm").onclick=function(e){if(e.target.dataset.m){sm=+e.target.dataset.m;ci=fl=qi=sc=lock=0;study()}};
+$("#sb").onclick=function(e){var t=e.target;if(t.id=="fcb"){fl=1-fl;study()}else if(t.id=="nx"){ci=(ci+1)%FC.length;fl=0;study()}else if(t.id=="rs"){qi=sc=lock=0;study()}
+ else if(t.dataset.o!=null&&!lock){lock=1;var ok=+t.dataset.o==QZ[qi][2];if(ok)sc++;t.classList.add(ok?"ok":"ko");if(!ok)document.querySelectorAll(".opt")[QZ[qi][2]].classList.add("ok");setTimeout(function(){qi++;lock=0;study()},1100)}};
+
+/* examens */
+var EXL=[{n:"1ère licence",m:[["alg","Algèbre","Semestre 1"],["ana","Analyse","Semestre 1"],["asd","Algorithmique et structures de données","Semestre 1"],["se","Système d’exploitation"],["ln","Logique numérique"],["tm","Technologies multimédia"],["ui","UI Design"],["sd","Introduction à la science des données"]]},{n:"2ème licence",m:[]},{n:"3ème licence",m:[]}];
+/* PDF : clé "niveau|matière|type" → [["Titre","lien du PDF","Année"]]. Exemple : "0|asd|td":[["TD 1 – Les tableaux","/_blob/xxxx","2025-2026"]] */
+var EXF={"0|alg|cours":[["Chapitre 1 – Polynômes et fractions rationnelles","/_blob/ea21b2f45b9bbe0ae4751022dec60043","Semestre 1"],["Chapitre 2 – Matrices et déterminants","/_blob/25f6da12b38249258b4ce0e06a55e2bf","Semestre 1"],["Matrices (explications)","/_blob/b1cf0273775323aba3fc795a71086915","Semestre 1"],["Chapitre 3 – Résolution des systèmes linéaires","/_blob/11814be28e46bc43a2e285633947e647","Semestre 1"]],"0|alg|td":[["Série 1 – Polynômes et fractions rationnelles","/_blob/51942ee9fb632dd1d484b7edd2f1e373","2020-2021"],["Corrigé de la série 1","/_blob/ae745b01a27182e1bf0e59f3b789defe","Corrigé"],["Série 1 + corrigé (version complète)","/_blob/cf6d9185ba9e59b6d791b010c9fe37f8","Corrigé"],["Série 2 – Matrices et déterminants","/_blob/d795a48f4eadaee74312d066173da0ca","2020-2021"],["Corrigé de la série 2","/_blob/95059147781f40dcd8b3b1e301cc1d84","Corrigé"],["Série 3 – Matrices, déterminants, systèmes linéaires","/_blob/dc351f485b22c741507a3efef342fba6","2020-2021"],["Corrigé de la série 3","/_blob/3c0a74d52999983eeef7c916f18cff6a","Corrigé"],["Corrigé exercice 5 (rang d’une matrice)","/_blob/a607018e0e4f3220877c94e7a08c7092","Corrigé"]],"0|alg|exam":[["Examen Algèbre I","/_blob/81167f6191a3c2a9041ff32f22e73282","2019-2020"],["DS Algèbre 1","/_blob/cb46792e27da29389cd0d17a97dd7353","DS"]],"0|asd|cours":[["Chapitre 1 – Description des éléments d’un algorithme","/_blob/e664c94c405d4a775989c83e86fe673d","Semestre 1"],["Chapitre 2 – Les tableaux","/_blob/81085ab5a92fd848da679fa17a63a4a4","Semestre 1"],["Chapitre 3 – Les chaînes de caractères et les enregistrements","/_blob/afaaf119138da50f9ec6e1c2678a8ddc","Semestre 1"],["Chapitre 5 – Les fichiers d’enregistrements","/_blob/221f0841c394ffe2668f058d284e10ac","Semestre 1"],["Les algorithmes de tri","/_blob/aa7951acb368f09b06fc762bbcc0e74a","Semestre 1"],["Chapitre 6 – La récursivité","/_blob/9e03e55af061f14bbfd424c2c013fb03","Semestre 1"],["Correction de la série 4 – Récursivité (chap. 6)","/_blob/3e5cbf29b93bde5c4ba6e37ec06adaa2","Corrigé"],["Diviser pour régner : tours de Hanoï","/_blob/9c174689847572342feb13953fc90c4c","Semestre 1"]],"0|ana|cours":[["Chapitre 1 – Rappel","/_blob/14c954fa02b15d03c8c8ae9873a4f374","Semestre 1"],["Chapitre 1 – Généralités sur les fonctions d’une variable réelle","/_blob/f82401cf2f23cfed374d7f59679f26ff","Semestre 1"],["Chapitre 2 – Développements limités","/_blob/df0b1d5ed8237fc294057d1c38e3f8e3","Semestre 1"],["Chapitre 2 – Développement limité (version ISAMM)","/_blob/7cf25309a2437b2701abc6c87c21f7d8","Semestre 1"],["Les développements limités (explications)","/_blob/80772d2e46fa8cac6bb4dd2125fcc74f","Semestre 1"],["Développements limités usuels","/_blob/b3a1da8bf197b8fdb8b4e2caf28b91c2","Semestre 1"],["Chapitre 3 – Intégrales simples","/_blob/e7ec2abb7e70c53cd09dd2c3c50bc06e","Semestre 1"]]};
+var EXT=[["cours","Cours","📖","Cours en PDF"],["td","TD","📝","Travaux dirigés"],["tp","TP","💻","Travaux pratiques"],["exam","Examen","📄","Anciens sujets"]];
+var xl=null,xs=null,xt=null;
+function exn(l,s,t){return(EXF[l+"|"+s+"|"+t]||[]).length}
+function exok(u){return/^(https:\/\/|\/_blob\/)/.test(u)}
+function exm(){var h="",c="";
+ if(xl!=null)c+='<button class="chip" data-xr="l">'+aesc(EXL[xl].n)+' ✕</button>';
+ if(xs!=null)c+='<button class="chip" data-xr="s">'+aesc(EXL[xl].m.filter(function(m){return m[0]==xs})[0][1])+' ✕</button>';
+ if(xt!=null)c+='<button class="chip" data-xr="t">'+aesc(EXT.filter(function(t){return t[0]==xt})[0][1])+' ✕</button>';
+ if(c)h+='<div class="bc">'+c+'</div>';
+ if(xl==null){h+='<h3>1. Choisis ton niveau</h3><div class="grid">'+EXL.map(function(l,i){return'<button class="card link" style="text-align:start;font:inherit;color:inherit" data-xl="'+i+'"><div class="ic">🎓</div><h3>'+aesc(l.n)+'</h3><div class="mut">'+l.m.length+' matière'+(l.m.length>1?"s":"")+'</div></button>'}).join("")+"</div>"}
+ else if(xs==null){var M=EXL[xl].m;h+='<h3>2. Choisis ta matière</h3>'+(M.length?'<div class="grid">'+M.map(function(m){var n=0;EXT.forEach(function(t){n+=exn(xl,m[0],t[0])});return'<button class="card link" style="text-align:start;font:inherit;color:inherit" data-xs="'+m[0]+'"><div class="ic">📚</div><h3>'+aesc(m[1])+'</h3>'+(m[2]?'<span class="tag">'+aesc(m[2])+'</span> ':"")+'<span class="mut">'+n+' PDF</span></button>'}).join("")+"</div>":'<p class="mut">Les matières de ce niveau arrivent bientôt.</p>')}
+ else if(xt==null){h+='<h3>3. Cours, TD, TP ou examen ?</h3><div class="grid">'+EXT.map(function(t){var n=exn(xl,xs,t[0]);return'<button class="card link" style="text-align:start;font:inherit;color:inherit" data-xt="'+t[0]+'"><div class="ic">'+t[2]+'</div><h3>'+t[1]+'</h3><div class="mut">'+t[3]+'</div><span class="ct">'+n+' PDF</span></button>'}).join("")+"</div>"}
+ else{var F=EXF[xl+"|"+xs+"|"+xt]||[];h+='<h3>Tes PDF</h3>'+(F.length?F.map(function(f){return'<div class="card pdfr"><div class="ic">'+svg("doc")+'</div><div class="t"><h3>'+aesc(f[0])+'</h3>'+(f[2]?'<span class="tag">'+aesc(f[2])+'</span>':"")+'</div>'+(exok(f[1])?'<a class="btn" href="'+aesc(f[1])+'" target="_blank" rel="noopener">Ouvrir</a>':"")+"</div>"}).join(""):'<div class="card"><p class="mut" style="margin:0">Pas encore de PDF ici. Reviens bientôt.</p></div>')}
+ $("#exb").innerHTML=h}
+$("#exb").onclick=function(e){var t=e.target.closest("[data-xl],[data-xs],[data-xt],[data-xr]");if(!t)return;var d=t.dataset;
+ if(d.xl!=null)xl=+d.xl;else if(d.xs!=null)xs=d.xs;else if(d.xt!=null)xt=d.xt;
+ else if(d.xr=="l")xl=xs=xt=null;else if(d.xr=="s")xs=xt=null;else xt=null;
+ exm();window.scrollTo(0,0)};
+/* faq */
+var FQ=[["Comment m’inscrire à l’ISAMM ?","Prépare tes pièces (CIN, diplômes, photos), puis rapproche-toi de la scolarité. Dates : à vérifier chaque année."],["Où voir mon emploi du temps ?","Il est affiché par ta filière en début de semestre."],["Comment obtenir une attestation ?","Fais la demande à la scolarité avec ta carte d’étudiant."],["Comment trouver un stage ?","Regarde le forum stages & emplois, puis fais valider ta convention par l’administration."],["Comment venir au campus ?","Métro, bus ou louage : ouvre l’onglet Transport."],["Quelles licences propose l’ISAMM ?","Sept licences : Informatique et Multimédia, IOT et Systèmes Intelligents Interactifs, Big Data et Analyse de Données, Développement de Jeux vidéos (co-construite), Communication Multimédia, 3D (co-construite), et Cinéma et Audiovisuel. Demande au chatbot pour les détails d’une licence."],["Y a-t-il des mastères ?","Oui, 6 : trois mastères de recherche (Data Science and Information Retrieval, Informatique Décisionnelle et Intelligente Appliquée à la Gestion, Théorie de Multimédia, de l’Audiovisuel et du Cinéma) et trois mastères professionnels (Ingénierie des Médias, Digital Concept Art, Production et Assistanat à la Réalisation)."],["Comment contacter l’ISAMM ?","Campus Universitaire de La Manouba, CP 2010, Tunis. Téléphone : +216 71 603 498 ou +216 71 603 450. E-mail : webmaster@isa2m.rnu.tn."],["UNIBOT est-il officiel ?","C’est un prototype étudiant. En cas de doute, vérifie auprès de l’administration."]];
+$("#faqs").innerHTML=FQ.map(function(f){return"<details><summary>"+f[0]+"</summary><p>"+f[1]+"</p></details>"}).join("");
+/* nav + lang */
+function go(id){location.hash=id;show(id)}
+function show(id){if(IDS.indexOf(id)<0)id="accueil";IDS.forEach(function(x,i){$("#v-"+x).classList.toggle("on",x==id);document.querySelectorAll("#nav a")[i].classList.toggle("on",x==id)});$("#fab").style.display=id=="chatbot"?"none":"block";window.scrollTo(0,0)}
+window.addEventListener("hashchange",function(){show(location.hash.slice(1))});
+function setL(l){lang=l;var u=UI[l];document.documentElement.lang=l;document.documentElement.dir=l=="ar"?"rtl":"ltr";
+ $("#nav").innerHTML=IDS.map(function(x,i){return'<a href="#'+x+'">'+u.nav[i]+"</a>"}).join("");$("#hT").textContent=u.hT;$("#hS").textContent=u.hS;$("#hB1").textContent=u.b1;$("#hB2").textContent=u.b2;$("#q").placeholder=u.ph;
+ [].forEach.call(document.querySelectorAll("#lang button"),function(b){b.classList.toggle("on",b.dataset.l==l)});$("#log").innerHTML="";add(u.hello,"b");show(location.hash.slice(1))}
+$("#lang").onclick=function(e){if(e.target.dataset.l)setL(e.target.dataset.l)};
+$("#fab").onclick=function(){go("chatbot")};
+$("#th").onclick=function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+trans();evs();mk();study();live();exm();setL("fr");setInterval(function(){trans();live()},20000);
+</script>
+</body>
+</html>
