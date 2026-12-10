@@ -257,8 +257,35 @@ var TP=[
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function find(q){q=norm(q);for(var i=0;i<TP.length;i++)for(var j=0;j<TP[i].k.length;j++)if(q.indexOf(norm(TP[i].k[j]))>-1)return TP[i];return null}
 function add(t,c,x){var d=document.createElement("div");d.className="m "+c;d.textContent=t;if(x){if(x.s){var s=document.createElement("span");s.className="src";s.textContent=UI[lang].src+x.s;d.appendChild(s)}if(x.g){var b=document.createElement("button");b.className="btn";b.textContent=x.gl;b.onclick=function(){go(x.g)};d.appendChild(b)}}$("#log").appendChild(d);$("#log").scrollTop=1e9;return d}
-function ask(q){q=q.trim();if(!q)return;add(q,"u");var d=add("","b");d.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';
- setTimeout(function(){d.remove();var t=find(q);if(t)add(t.f?t.f():t.a,"b",t);else add(UI[lang].fb,"b")},650)}
+async function ask(q){
+ q=q.trim();
+ if(!q)return;
+
+ add(q,"u");
+ var d=add("","b");
+ d.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';
+
+ try{
+   var r=await fetch("https://unibot-api.eyachelba.workers.dev",{
+     method:"POST",
+     headers:{"Content-Type":"application/json"},
+     body:JSON.stringify({message:q})
+   });
+
+   var data=await r.json();
+   d.remove();
+
+   if(!r.ok || data.error){
+     add("صار مشكل في الإجابة. حاول مرة أخرى.","b");
+   }else{
+     add(data.reply || "ما نجمتش نلقى إجابة.","b");
+   }
+
+ }catch(e){
+   d.remove();
+   add("تعذّر الاتصال. تأكّد من الإنترنت وحاول مجدداً.","b");
+ }
+}
 $("#go").onclick=function(){ask($("#q").value);$("#q").value=""};
 $("#q").onkeydown=function(e){if(e.key=="Enter")$("#go").click()};
 $("#chips").innerHTML=TP.slice(0,8).map(function(t,i){return'<button class="chip" data-i="'+i+'">'+t.c+"</button>"}).join("");
