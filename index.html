@@ -276,7 +276,7 @@ async function ask(q){
    d.remove();
 
    if(!r.ok || data.error){
-     add("صار مشكل في الإجابة. حاول مرة أخرى.","b");
+     add("Erreur Gemini: "+(data.details || data.error)+" | Status: "+(data.status || r.status),"b");
    }else{
      add(data.reply || "ما نجمتش نلقى إجابة.","b");
    }
