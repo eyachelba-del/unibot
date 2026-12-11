@@ -91,6 +91,10 @@ ul{margin:6px 0 0;padding-inline-start:20px}li{margin:5px 0}
 .srch{width:100%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;padding:12px 18px;border-radius:999px;margin-bottom:10px;outline:none}.srch:focus{border-color:var(--teal)}
 .r2{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.btn[disabled]{opacity:.5;cursor:default}
 #stats .card{text-align:center}#stats .big{font-size:42px}
+/* compte */
+.fm{display:grid;gap:10px;margin-top:12px}.fm label{font-weight:700;font-size:14px}.fm .ti{margin-top:4px}.err{color:var(--coral);font-weight:700;min-height:20px;font-size:14px}
+.av{width:72px;height:72px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;margin:0 auto 10px;font-size:30px;font-weight:800}
+#ub{background:rgba(255,255,255,.14);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* IA */
 #src,.ti{width:100%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;padding:12px 14px;border-radius:12px}#src{resize:vertical}[hidden]{display:none!important}#tl{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}.tm{padding:10px 14px;border-radius:14px;max-width:88%;white-space:pre-wrap;line-height:1.5}.tm.u{align-self:flex-end;background:var(--navy);color:#fff}.tm.b{align-self:flex-start;background:var(--soft);border:1px solid var(--line)}
 </style>
@@ -98,6 +102,7 @@ ul{margin:6px 0 0;padding-inline-start:20px}li{margin:5px 0}
 <body>
 <header>
  <div class="hd"><div class="brand" onclick="go('accueil')"><i>🤖</i>UNIBOT</div>
+ <button class="th" id="ub" aria-label="Compte" onclick="go('compte')">👤</button>
  <button class="th" id="th" aria-label="Thème">🌓</button>
  <div class="lang" id="lang"><button data-l="fr" class="on">FR</button><button data-l="en">EN</button><button data-l="ar">AR</button></div></div>
  <nav id="nav"></nav>
@@ -161,16 +166,21 @@ ul{margin:6px 0 0;padding-inline-start:20px}li{margin:5px 0}
 <section class="v" id="v-faq">
  <h2>❓ Questions fréquentes</h2><p class="sub">Touche une question pour lire la réponse.</p><div id="faqs"></div>
 </section>
+<section class="v" id="v-compte">
+ <h2>👤 Mon compte</h2><p class="sub">Connecte-toi pour retrouver ta progression (flashcards, favoris, checklist, événements).</p>
+ <div class="card" id="cbox" style="max-width:480px"></div>
+ <div class="demo">ℹ️ Compte de démonstration : les données restent sur cet appareil (navigateur). Ce n’est pas une vraie authentification : ne réutilise pas un mot de passe important.</div>
+</section>
 </main>
 <footer>UNIBOT · Prototype ISAMM 2026-2027 · Yassin · Rania · Abed Al Aziz · Eya</footer>
 <button class="fab" id="fab">💬 UNIBOT</button>
 <script>
 var $=function(s){return document.querySelector(s)},lang="fr";
 var UI={
-fr:{nav:["Accueil","Chatbot","Transport","Carte","Événements","Cours","L’ISAMM","Étudier","FAQ"],hT:"Ton campus, dans ta poche.",hS:"Chatbot, bus, plan, événements et révisions : tout l’ISAMM au même endroit, en français, anglais et arabe.",b1:"Parler à UNIBOT",b2:"Voir le plan",ph:"Pose ta question…",hello:"Salut ! Je suis UNIBOT 👋 Je connais l’inscription, les examens, les emplois du temps, les stages, le bus, le plan et les événements. Que veux-tu savoir ?",src:"Source à vérifier : ",fb:"Je n’ai pas encore de réponse précise. Essaie un thème ci-dessous, ou rapproche-toi de l’administration de l’ISAMM."},
-en:{nav:["Home","Chatbot","Transport","Map","Events","Courses","ISAMM","Study","FAQ"],hT:"Your campus, in your pocket.",hS:"Chatbot, buses, map, events and revision: all of ISAMM in one place, in French, English and Arabic.",b1:"Talk to UNIBOT",b2:"See the map",ph:"Ask your question…",hello:"Hi! I’m UNIBOT 👋 Ask me about registration, exams, timetables, internships, buses, the map or events.",src:"Source to verify: ",fb:"I don’t have a precise answer yet. Try a topic below or contact ISAMM’s administration."},
-ar:{nav:["الرئيسية","المساعد","النقل","الخريطة","الأحداث","الدروس","المعهد","الدراسة","أسئلة"],hT:"حرمك الجامعي في جيبك.",hS:"مساعد ذكي وحافلات وخريطة وأحداث ومراجعة: كل ما يخص المعهد في مكان واحد.",b1:"تحدث مع UNIBOT",b2:"عرض الخريطة",ph:"اكتب سؤالك…",hello:"مرحبا! أنا UNIBOT 👋 اسألني عن التسجيل والامتحانات وجداول الحصص والتربصات والحافلات والخريطة والأحداث.",src:"المصدر للتحقق: ",fb:"ليس لدي جواب دقيق بعد. جرّب أحد المواضيع أو راجع إدارة المعهد."}};
-var IDS=["accueil","chatbot","transport","carte","evenements","cours","isamm","etudier","faq"];
+fr:{nav:["Accueil","Chatbot","Transport","Carte","Événements","Cours","L’ISAMM","Étudier","FAQ","Compte"],hT:"Ton campus, dans ta poche.",hS:"Chatbot, bus, plan, événements et révisions : tout l’ISAMM au même endroit, en français, anglais et arabe.",b1:"Parler à UNIBOT",b2:"Voir le plan",ph:"Pose ta question…",hello:"Salut ! Je suis UNIBOT 👋 Je connais l’inscription, les examens, les emplois du temps, les stages, le bus, le plan et les événements. Que veux-tu savoir ?",src:"Source à vérifier : ",fb:"Je n’ai pas encore de réponse précise. Essaie un thème ci-dessous, ou rapproche-toi de l’administration de l’ISAMM."},
+en:{nav:["Home","Chatbot","Transport","Map","Events","Courses","ISAMM","Study","FAQ","Account"],hT:"Your campus, in your pocket.",hS:"Chatbot, buses, map, events and revision: all of ISAMM in one place, in French, English and Arabic.",b1:"Talk to UNIBOT",b2:"See the map",ph:"Ask your question…",hello:"Hi! I’m UNIBOT 👋 Ask me about registration, exams, timetables, internships, buses, the map or events.",src:"Source to verify: ",fb:"I don’t have a precise answer yet. Try a topic below or contact ISAMM’s administration."},
+ar:{nav:["الرئيسية","المساعد","النقل","الخريطة","الأحداث","الدروس","المعهد","الدراسة","أسئلة","حسابي"],hT:"حرمك الجامعي في جيبك.",hS:"مساعد ذكي وحافلات وخريطة وأحداث ومراجعة: كل ما يخص المعهد في مكان واحد.",b1:"تحدث مع UNIBOT",b2:"عرض الخريطة",ph:"اكتب سؤالك…",hello:"مرحبا! أنا UNIBOT 👋 اسألني عن التسجيل والامتحانات وجداول الحصص والتربصات والحافلات والخريطة والأحداث.",src:"المصدر للتحقق: ",fb:"ليس لدي جواب دقيق بعد. جرّب أحد المواضيع أو راجع إدارة المعهد."}};
+var IDS=["accueil","chatbot","transport","carte","evenements","cours","isamm","etudier","faq","compte"];
 function pad(n){return(n<10?"0":"")+n}
 function hm(m){return pad(Math.floor(m/60)%24)+":"+pad(m%60)}
 /* transport */
@@ -343,7 +353,39 @@ function setL(l){lang=l;var u=UI[l];document.documentElement.lang=l;document.doc
 $("#lang").onclick=function(e){if(e.target.dataset.l)setL(e.target.dataset.l)};
 $("#fab").onclick=function(){go("chatbot")};
 $("#th").onclick=function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
-trans();evs();mk();study();live();docs();isamm();stats();setL("fr");setInterval(function(){trans();live()},20000);
+
+/* compte (démo, stockage local) */
+var AM=0;
+function getU(){try{return JSON.parse(localStorage.getItem("unibot_users")||"{}")}catch(e){return{}}}
+function setU(u){try{localStorage.setItem("unibot_users",JSON.stringify(u))}catch(e){}}
+function cur(){try{return localStorage.getItem("unibot_session")||""}catch(e){return""}}
+function setCur(e){try{e?localStorage.setItem("unibot_session",e):localStorage.removeItem("unibot_session")}catch(x){}}
+async function hsh(p,salt){try{var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+p));return Array.from(new Uint8Array(b)).map(function(x){return("0"+x.toString(16)).slice(-2)}).join("")}catch(e){return btoa(unescape(encodeURIComponent(salt+":"+p)))}}
+function saveData(){var e=cur();if(!e)return;var k={};Object.keys(known).forEach(function(i){if(MAT[i]&&!MAT[i].ai)k[i]=known[i]});try{localStorage.setItem("unibot_data_"+e,JSON.stringify({known:k,ck:ck,fav:fav,going:going}))}catch(x){}}
+function loadData(){known={};ck={};fav={};going={};var e=cur();if(e){try{var d=JSON.parse(localStorage.getItem("unibot_data_"+e)||"{}");known=d.known||{};ck=d.ck||{};fav=d.fav||{};going=d.going||{}}catch(x){}}
+ isamm();docs();evs();study()}
+function uiUser(){var e=cur(),u=getU()[e],b=$("#ub");b.textContent=u?"👤 "+u.name.split(" ")[0]:"👤"}
+function acct(){var e=cur(),u=getU()[e],b=$("#cbox");
+ if(u){b.innerHTML='<div style="text-align:center"><div class="av"></div><h3 id="un"></h3><div class="mut" id="um"></div></div><p class="mut" style="text-align:center">Ta progression est enregistrée sur cet appareil.</p><div class="row" style="justify-content:center;flex-wrap:wrap"><button class="btn" id="lo">Se déconnecter</button><button class="btn s" id="del">Supprimer mon compte</button></div>';
+  $("#un").textContent=u.name;$("#um").textContent=e;$(".av").textContent=u.name.charAt(0).toUpperCase();return}
+ b.innerHTML='<div class="seg"><button class="chip'+(AM==0?" on":"")+'" data-am="0">Connexion</button><button class="chip'+(AM==1?" on":"")+'" data-am="1">Créer un compte</button></div><form class="fm" id="cform" novalidate>'+(AM?'<label>Nom complet<input class="ti" id="cn" autocomplete="name" maxlength="60"></label>':"")+'<label>E-mail<input class="ti" id="ce" type="email" autocomplete="email" maxlength="120"></label><label>Mot de passe<input class="ti" id="cp" type="password" autocomplete="'+(AM?"new-password":"current-password")+'" maxlength="100"></label>'+(AM?'<label>Confirme le mot de passe<input class="ti" id="cp2" type="password" autocomplete="new-password" maxlength="100"></label>':"")+'<div class="err" id="cerr" role="alert"></div><button class="btn" type="submit">'+(AM?"Créer mon compte":"Me connecter")+'</button></form><p class="mut" style="margin:12px 0 0">Sans compte, tu peux tout utiliser, mais ta progression n’est pas enregistrée.</p>'}
+$("#cbox").addEventListener("click",function(e){var t=e.target;
+ if(t.dataset.am!=null){AM=+t.dataset.am;acct()}
+ else if(t.id=="lo"){setCur("");uiUser();loadData();acct()}
+ else if(t.id=="del"){if(confirm("Supprimer définitivement ton compte et ta progression sur cet appareil ?")){var u=getU(),c=cur();delete u[c];setU(u);try{localStorage.removeItem("unibot_data_"+c)}catch(x){}setCur("");uiUser();loadData();acct()}}});
+$("#cbox").addEventListener("submit",async function(e){e.preventDefault();var er=$("#cerr"),em=$("#ce").value.trim().toLowerCase(),pw=$("#cp").value,us=getU();er.textContent="";
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent="E-mail invalide.";return}
+ if(AM){var nm=$("#cn").value.trim();
+  if(nm.length<2){er.textContent="Entre ton nom.";return}
+  if(pw.length<6){er.textContent="Mot de passe : 6 caractères minimum.";return}
+  if(pw!==$("#cp2").value){er.textContent="Les mots de passe ne correspondent pas.";return}
+  if(us[em]){er.textContent="Un compte existe déjà avec cet e-mail.";return}
+  var salt=Math.random().toString(36).slice(2);us[em]={name:nm,salt:salt,h:await hsh(pw,salt)};setU(us)}
+ else{var u=us[em];if(!u||u.h!==await hsh(pw,u.salt)){er.textContent="E-mail ou mot de passe incorrect.";return}}
+ setCur(em);uiUser();loadData();acct()});
+document.addEventListener("click",function(){setTimeout(saveData,0)});
+
+trans();evs();mk();study();live();docs();isamm();stats();loadData();uiUser();acct();setL("fr");setInterval(function(){trans();live()},20000);
 </script>
 </body>
 </html>
