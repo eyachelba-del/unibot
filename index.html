@@ -281,10 +281,10 @@ async function ask(q){
      add(data.reply || "ما نجمتش نلقى إجابة.","b");
    }
 
- }catch(e){
+ }}catch(e){
    d.remove();
-   add("تعذّر الاتصال. تأكّد من الإنترنت وحاول مجدداً.","b");
- }
+   add("Erreur technique : "+String(e),"b");
+}
 }
 $("#go").onclick=function(){ask($("#q").value);$("#q").value=""};
 $("#q").onkeydown=function(e){if(e.key=="Enter")$("#go").click()};
