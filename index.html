@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>UNIBOT – Le campus de l’ISAMM dans ta poche</title>
-<meta name="claude:search" content="UNIBOT est l’application web des étudiants de l’ISAMM (Manouba, Tunisie). On y discute avec un assistant, on consulte les horaires de métro et de bus, le plan du campus, les événements, un mode révision, les sujets d’examens, TD et TP en PDF et la FAQ, en français, anglais et arabe. Proche d’un guide de campus ou d’un portail étudiant.">
+<meta name="claude:search" content="UNIBOT est l’application web des étudiants de l’ISAMM (Manouba, Tunisie). On y discute avec un assistant, on consulte les horaires de métro et de bus, le plan du campus, les événements, un mode révision et la FAQ, en français, anglais et arabe. Proche d’un guide de campus ou d’un portail étudiant.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -125,10 +125,6 @@ footer p{margin:0;max-width:460px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .bd text{font:700 15px var(--fb)}.bd.en text{font-size:12px}.bd :is(rect,path){stroke:var(--soft);stroke-width:2;stroke-linejoin:round}.bd rect{rx:8px}.bd:hover :is(rect,path),.bd.on :is(rect,path){stroke:var(--ink);stroke-width:3}.bd:focus-visible{outline:none}.bd:focus-visible :is(rect,path){stroke:#F4A261;stroke-width:4}
 #src,.ti{width:100%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;padding:12px 14px;border-radius:12px}#src{resize:vertical}[hidden]{display:none!important}#tl{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}.tm{padding:10px 14px;border-radius:14px;max-width:88%;white-space:pre-wrap;line-height:1.5}.tm.u{align-self:flex-end;background:var(--navy);color:#fff}.tm.b{align-self:flex-start;background:var(--soft);border:1px solid var(--line)}
-
-.pdfr{display:flex;gap:12px;align-items:center;margin-top:12px}.pdfr .ic{margin:0;flex:none}.pdfr .t{flex:1;min-width:0}.pdfr h3{font-size:16px;margin:0}
-.bc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.bc .chip{background:var(--teal);color:#fff;border-color:var(--teal)}
-.ct{font-size:13px;font-weight:700;color:var(--teal)}
 </style>
 </head>
 <body>
@@ -174,10 +170,6 @@ footer p{margin:0;max-width:460px}
  <div class="card" id="ai" hidden style="margin-bottom:14px"><h3>Étudie avec l’IA</h3><p class="mut" style="margin:4px 0 10px">Colle un extrait de ton cours ou écris un sujet. L’IA prépare une explication, des flashcards et un quiz, puis répond à tes questions.</p><textarea id="src" rows="5" maxlength="6000" placeholder="Ex. : les jointures SQL, le modèle MVC, la perspective en 3D…"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="gen">Générer mon cours</button><span class="mut" id="ast" role="status"></span></div></div>
   <div class="seg" id="sm"></div><div class="card" id="sb"></div>
 </section>
-<section class="v" id="v-examens">
- <h2>Cours, TD, TP et examens</h2><p class="sub">Choisis ton niveau, ta matière, puis cours, TD, TP ou examen : tu reçois les PDF.</p>
- <div id="exb"></div>
-</section>
 <section class="v" id="v-faq">
  <h2>Questions fréquentes</h2><p class="sub">Touche une question pour lire la réponse.</p><div id="faqs"></div>
 </section>
@@ -187,10 +179,10 @@ footer p{margin:0;max-width:460px}
 <script>
 var $=function(s){return document.querySelector(s)},lang="fr";
 var UI={
-fr:{nav:["Accueil","Chatbot","Transport","Carte","Événements","Étudier","Examens","FAQ"],hT:"Ton campus, dans ta poche.",hS:"Chatbot, bus, plan, événements et révisions : tout l’ISAMM au même endroit, en français, anglais et arabe.",b1:"Parler à UNIBOT",b2:"Voir le plan",ph:"Pose ta question…",hello:"Salut ! Je suis UNIBOT 👋 Je connais l’inscription, les examens, les emplois du temps, les stages, le bus, le plan et les événements. Que veux-tu savoir ?",src:"Source à vérifier : ",fb:"Je n’ai pas encore de réponse précise. Essaie un thème ci-dessous, ou rapproche-toi de l’administration de l’ISAMM."},
-en:{nav:["Home","Chatbot","Transport","Map","Events","Study","Exams","FAQ"],hT:"Your campus, in your pocket.",hS:"Chatbot, buses, map, events and revision: all of ISAMM in one place, in French, English and Arabic.",b1:"Talk to UNIBOT",b2:"See the map",ph:"Ask your question…",hello:"Hi! I’m UNIBOT 👋 Ask me about registration, exams, timetables, internships, buses, the map or events.",src:"Source to verify: ",fb:"I don’t have a precise answer yet. Try a topic below or contact ISAMM’s administration."},
-ar:{nav:["الرئيسية","المساعد","النقل","الخريطة","الأحداث","الدراسة","الامتحانات","أسئلة"],hT:"حرمك الجامعي في جيبك.",hS:"مساعد ذكي وحافلات وخريطة وأحداث ومراجعة: كل ما يخص المعهد في مكان واحد.",b1:"تحدث مع UNIBOT",b2:"عرض الخريطة",ph:"اكتب سؤالك…",hello:"مرحبا! أنا UNIBOT 👋 اسألني عن التسجيل والامتحانات وجداول الحصص والتربصات والحافلات والخريطة والأحداث.",src:"المصدر للتحقق: ",fb:"ليس لدي جواب دقيق بعد. جرّب أحد المواضيع أو راجع إدارة المعهد."}};
-var IDS=["accueil","chatbot","transport","carte","evenements","etudier","examens","faq"];
+fr:{nav:["Accueil","Chatbot","Transport","Carte","Événements","Étudier","FAQ"],hT:"Ton campus, dans ta poche.",hS:"Chatbot, bus, plan, événements et révisions : tout l’ISAMM au même endroit, en français, anglais et arabe.",b1:"Parler à UNIBOT",b2:"Voir le plan",ph:"Pose ta question…",hello:"Salut ! Je suis UNIBOT 👋 Je connais l’inscription, les examens, les emplois du temps, les stages, le bus, le plan et les événements. Que veux-tu savoir ?",src:"Source à vérifier : ",fb:"Je n’ai pas encore de réponse précise. Essaie un thème ci-dessous, ou rapproche-toi de l’administration de l’ISAMM."},
+en:{nav:["Home","Chatbot","Transport","Map","Events","Study","FAQ"],hT:"Your campus, in your pocket.",hS:"Chatbot, buses, map, events and revision: all of ISAMM in one place, in French, English and Arabic.",b1:"Talk to UNIBOT",b2:"See the map",ph:"Ask your question…",hello:"Hi! I’m UNIBOT 👋 Ask me about registration, exams, timetables, internships, buses, the map or events.",src:"Source to verify: ",fb:"I don’t have a precise answer yet. Try a topic below or contact ISAMM’s administration."},
+ar:{nav:["الرئيسية","المساعد","النقل","الخريطة","الأحداث","الدراسة","أسئلة"],hT:"حرمك الجامعي في جيبك.",hS:"مساعد ذكي وحافلات وخريطة وأحداث ومراجعة: كل ما يخص المعهد في مكان واحد.",b1:"تحدث مع UNIBOT",b2:"عرض الخريطة",ph:"اكتب سؤالك…",hello:"مرحبا! أنا UNIBOT 👋 اسألني عن التسجيل والامتحانات وجداول الحصص والتربصات والحافلات والخريطة والأحداث.",src:"المصدر للتحقق: ",fb:"ليس لدي جواب دقيق بعد. جرّب أحد المواضيع أو راجع إدارة المعهد."}};
+var IDS=["accueil","chatbot","transport","carte","evenements","etudier","faq"];
 function pad(n){return(n<10?"0":"")+n}
 function hm(m){return pad(Math.floor(m/60)%24)+":"+pad(m%60)}
 /* transport */
@@ -233,8 +225,8 @@ $("#svg").onclick=function(e){var g=e.target.closest(".bd");if(g)mapi(g.dataset.
 $("#svg").onkeydown=function(e){if(e.key=="Enter"){var g=e.target.closest(".bd");if(g)mapi(g.dataset.k)}};
 /* home */
 function live(){var x=nxt(LN[0],0),e=EV[0];$("#live").innerHTML='<div class="card link" data-go="transport"><span class="tag">Prochain métro</span><div class="big">'+(x.r.length?lbl(x.r[0],x.m):"Demain")+'</div><div class="mut">Vers le campus · horaires démo</div></div><div class="card link" data-go="evenements"><span class="tag">Prochain événement</span><div class="big" style="font-size:22px">'+e[1]+'</div><div class="mut">'+evd(e[0]).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+'</div></div><div class="card link" data-go="chatbot"><span class="tag">Demande à UNIBOT</span><div class="big" style="font-size:22px">« Quand ont lieu les examens ? »</div><div class="mut">Réponse + source en 2 secondes</div></div>'}
-var IC={chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',bus:'<path d="M8 6v6M15 6v6M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.2-.8.2-1.6 0-2.4l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>',map:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>'};function svg(k){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>'}
-var FT=[["chat","Chatbot intelligent","Réponses par thèmes ou en texte libre, avec la source.","chatbot"],["bus","Transports","Prochains passages vers le campus.","transport"],["map","Plan du campus","Retrouve chaque bâtiment en un clic.","carte"],["cal","Événements","Agenda, filtres et bouton « J’y vais ».","evenements"],["book","Mode étude","Explications, flashcards et quiz.","etudier"],["doc","Examens, TD & TP","Sujets en PDF par niveau et matière.","examens"],["help","FAQ","Les questions que tout le monde pose.","faq"]];
+var IC={chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',bus:'<path d="M8 6v6M15 6v6M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.2-.8.2-1.6 0-2.4l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>',map:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>'};function svg(k){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>'}
+var FT=[["chat","Chatbot intelligent","Réponses par thèmes ou en texte libre, avec la source.","chatbot"],["bus","Transports","Prochains passages vers le campus.","transport"],["map","Plan du campus","Retrouve chaque bâtiment en un clic.","carte"],["cal","Événements","Agenda, filtres et bouton « J’y vais ».","evenements"],["book","Mode étude","Explications, flashcards et quiz.","etudier"],["help","FAQ","Les questions que tout le monde pose.","faq"]];
 $("#feat").innerHTML=FT.map(function(f){return'<div class="card link" data-go="'+f[3]+'"><div class="ic">'+svg(f[0])+"</div><h3>"+f[1]+'</h3><div class="mut">'+f[2]+"</div></div>"}).join("");
 document.addEventListener("click",function(e){var c=e.target.closest("[data-go]");if(c)go(c.dataset.go)});
 /* chat */
@@ -245,7 +237,7 @@ var TP=[
 {k:["departement","département"],c:"Départements",a:"L’ISAMM compte 3 départements : Informatique, Multimédia, et Cinéma et Audiovisuel.",s:"Site officiel de l’ISAMM"},
 {k:["contact","telephone","téléphone","adresse","email","mail","joindre"],c:"Contact",a:"Campus Universitaire de La Manouba, CP 2010, Tunis.\nTéléphone : +216 71 603 498 ou +216 71 603 450\nE-mail : webmaster@isa2m.rnu.tn",s:"Site officiel de l’ISAMM"},
 {k:["inscri","registr","تسجيل","document","certificat","attestation"],c:"Inscription",a:"Pour t’inscrire, prépare : ta CIN, tes diplômes ou relevés de notes, des photos d’identité et le reçu de paiement des droits. Dépose le tout à la scolarité. Les dates changent chaque année.",s:"Scolarité de l’ISAMM",g:"carte",gl:"📍 Voir l’administration"},
-{k:["examen","exam","امتحان","calendrier","resultat","note"],c:"Examens",a:"Le calendrier des examens est affiché au panneau officiel de l’ISAMM et publié par l’administration. Pense à vérifier ta salle et ton horaire la veille.",s:"Panneau d’affichage / site de l’ISAMM",g:"examens",gl:"📄 Sujets en PDF"},
+{k:["examen","exam","امتحان","calendrier","resultat","note"],c:"Examens",a:"Le calendrier des examens est affiché au panneau officiel de l’ISAMM et publié par l’administration. Pense à vérifier ta salle et ton horaire la veille.",s:"Panneau d’affichage / site de l’ISAMM"},
 {k:["emploi","temps","horaire de cours","timetable","schedule","salle","جدول"],c:"Emplois du temps",a:"Les emplois du temps sont publiés par ta filière au début de chaque semestre. Les changements de salle sont annoncés par affichage.",s:"Affichage de ta filière"},
 {k:["stage","intern","convention","تربص"],c:"Stages",a:"Pour un stage : trouve une structure d’accueil, fais signer ta convention par l’administration, puis suis ton encadrant. Le forum stages & emplois est un bon point de départ.",s:"Service des stages de l’ISAMM",g:"evenements",gl:"🎉 Voir les événements"},
 {k:["campus","vie","club","biblio","cafet","manger","library"],c:"Vie du campus",a:"Au campus : bibliothèque, buvette, amphi, administration et départements. Le plan t’aide à tout retrouver.",s:"Vie estudiantine de l’ISAMM",g:"carte",gl:"🗺️ Ouvrir le plan"},
@@ -260,31 +252,26 @@ function add(t,c,x){var d=document.createElement("div");d.className="m "+c;d.tex
 async function ask(q){
  q=q.trim();
  if(!q)return;
-
  add(q,"u");
  var d=add("","b");
  d.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';
-
  try{
    var r=await fetch("https://unibot-api.eyachelba.workers.dev",{
      method:"POST",
      headers:{"Content-Type":"application/json"},
-     body:JSON.stringify({message:q})
+     body:JSON.stringify({message:q,language:lang})
    });
-
    var data=await r.json();
    d.remove();
-
    if(!r.ok || data.error){
-     add("Erreur Gemini: "+(data.details || data.error)+" | Status: "+(data.status || r.status),"b");
+     add("Erreur UNIBOT : "+(data.details||data.error||("HTTP "+r.status)),"b");
    }else{
-     add(data.reply || "ما نجمتش نلقى إجابة.","b");
+     add(data.reply||data.answer||"Je n’ai pas reçu de réponse. Réessaie.","b");
    }
-
- }}catch(e){
+ }catch(e){
    d.remove();
-   add("Erreur technique : "+String(e),"b");
-}
+   add("Erreur de connexion : "+String(e&&e.message||e),"b");
+ }
 }
 $("#go").onclick=function(){ask($("#q").value);$("#q").value=""};
 $("#q").onkeydown=function(e){if(e.key=="Enter")$("#go").click()};
@@ -326,29 +313,6 @@ function study(){$("#sm").innerHTML=["Explication","Flashcards","Quiz"].concat(S
 $("#sm").onclick=function(e){if(e.target.dataset.m){sm=+e.target.dataset.m;ci=fl=qi=sc=lock=0;study()}};
 $("#sb").onclick=function(e){var t=e.target;if(t.id=="fcb"){fl=1-fl;study()}else if(t.id=="nx"){ci=(ci+1)%FC.length;fl=0;study()}else if(t.id=="rs"){qi=sc=lock=0;study()}
  else if(t.dataset.o!=null&&!lock){lock=1;var ok=+t.dataset.o==QZ[qi][2];if(ok)sc++;t.classList.add(ok?"ok":"ko");if(!ok)document.querySelectorAll(".opt")[QZ[qi][2]].classList.add("ok");setTimeout(function(){qi++;lock=0;study()},1100)}};
-
-/* examens */
-var EXL=[{n:"1ère licence",m:[["alg","Algèbre","Semestre 1"],["ana","Analyse","Semestre 1"],["asd","Algorithmique et structures de données","Semestre 1"],["se","Système d’exploitation"],["ln","Logique numérique"],["tm","Technologies multimédia"],["ui","UI Design"],["sd","Introduction à la science des données"]]},{n:"2ème licence",m:[]},{n:"3ème licence",m:[]}];
-/* PDF : clé "niveau|matière|type" → [["Titre","lien du PDF","Année"]]. Exemple : "0|asd|td":[["TD 1 – Les tableaux","/_blob/xxxx","2025-2026"]] */
-var EXF={"0|alg|cours":[["Chapitre 1 – Polynômes et fractions rationnelles","/_blob/ea21b2f45b9bbe0ae4751022dec60043","Semestre 1"],["Chapitre 2 – Matrices et déterminants","/_blob/25f6da12b38249258b4ce0e06a55e2bf","Semestre 1"],["Matrices (explications)","/_blob/b1cf0273775323aba3fc795a71086915","Semestre 1"],["Chapitre 3 – Résolution des systèmes linéaires","/_blob/11814be28e46bc43a2e285633947e647","Semestre 1"]],"0|alg|td":[["Série 1 – Polynômes et fractions rationnelles","/_blob/51942ee9fb632dd1d484b7edd2f1e373","2020-2021"],["Corrigé de la série 1","/_blob/ae745b01a27182e1bf0e59f3b789defe","Corrigé"],["Série 1 + corrigé (version complète)","/_blob/cf6d9185ba9e59b6d791b010c9fe37f8","Corrigé"],["Série 2 – Matrices et déterminants","/_blob/d795a48f4eadaee74312d066173da0ca","2020-2021"],["Corrigé de la série 2","/_blob/95059147781f40dcd8b3b1e301cc1d84","Corrigé"],["Série 3 – Matrices, déterminants, systèmes linéaires","/_blob/dc351f485b22c741507a3efef342fba6","2020-2021"],["Corrigé de la série 3","/_blob/3c0a74d52999983eeef7c916f18cff6a","Corrigé"],["Corrigé exercice 5 (rang d’une matrice)","/_blob/a607018e0e4f3220877c94e7a08c7092","Corrigé"]],"0|alg|exam":[["Examen Algèbre I","/_blob/81167f6191a3c2a9041ff32f22e73282","2019-2020"],["DS Algèbre 1","/_blob/cb46792e27da29389cd0d17a97dd7353","DS"]],"0|asd|cours":[["Chapitre 1 – Description des éléments d’un algorithme","/_blob/e664c94c405d4a775989c83e86fe673d","Semestre 1"],["Chapitre 2 – Les tableaux","/_blob/81085ab5a92fd848da679fa17a63a4a4","Semestre 1"],["Chapitre 3 – Les chaînes de caractères et les enregistrements","/_blob/afaaf119138da50f9ec6e1c2678a8ddc","Semestre 1"],["Chapitre 5 – Les fichiers d’enregistrements","/_blob/221f0841c394ffe2668f058d284e10ac","Semestre 1"],["Les algorithmes de tri","/_blob/aa7951acb368f09b06fc762bbcc0e74a","Semestre 1"],["Chapitre 6 – La récursivité","/_blob/9e03e55af061f14bbfd424c2c013fb03","Semestre 1"],["Correction de la série 4 – Récursivité (chap. 6)","/_blob/3e5cbf29b93bde5c4ba6e37ec06adaa2","Corrigé"],["Diviser pour régner : tours de Hanoï","/_blob/9c174689847572342feb13953fc90c4c","Semestre 1"]],"0|ana|cours":[["Chapitre 1 – Rappel","/_blob/14c954fa02b15d03c8c8ae9873a4f374","Semestre 1"],["Chapitre 1 – Généralités sur les fonctions d’une variable réelle","/_blob/f82401cf2f23cfed374d7f59679f26ff","Semestre 1"],["Chapitre 2 – Développements limités","/_blob/df0b1d5ed8237fc294057d1c38e3f8e3","Semestre 1"],["Chapitre 2 – Développement limité (version ISAMM)","/_blob/7cf25309a2437b2701abc6c87c21f7d8","Semestre 1"],["Les développements limités (explications)","/_blob/80772d2e46fa8cac6bb4dd2125fcc74f","Semestre 1"],["Développements limités usuels","/_blob/b3a1da8bf197b8fdb8b4e2caf28b91c2","Semestre 1"],["Chapitre 3 – Intégrales simples","/_blob/e7ec2abb7e70c53cd09dd2c3c50bc06e","Semestre 1"]]};
-var EXT=[["cours","Cours","📖","Cours en PDF"],["td","TD","📝","Travaux dirigés"],["tp","TP","💻","Travaux pratiques"],["exam","Examen","📄","Anciens sujets"]];
-var xl=null,xs=null,xt=null;
-function exn(l,s,t){return(EXF[l+"|"+s+"|"+t]||[]).length}
-function exok(u){return/^(https:\/\/|\/_blob\/)/.test(u)}
-function exm(){var h="",c="";
- if(xl!=null)c+='<button class="chip" data-xr="l">'+aesc(EXL[xl].n)+' ✕</button>';
- if(xs!=null)c+='<button class="chip" data-xr="s">'+aesc(EXL[xl].m.filter(function(m){return m[0]==xs})[0][1])+' ✕</button>';
- if(xt!=null)c+='<button class="chip" data-xr="t">'+aesc(EXT.filter(function(t){return t[0]==xt})[0][1])+' ✕</button>';
- if(c)h+='<div class="bc">'+c+'</div>';
- if(xl==null){h+='<h3>1. Choisis ton niveau</h3><div class="grid">'+EXL.map(function(l,i){return'<button class="card link" style="text-align:start;font:inherit;color:inherit" data-xl="'+i+'"><div class="ic">🎓</div><h3>'+aesc(l.n)+'</h3><div class="mut">'+l.m.length+' matière'+(l.m.length>1?"s":"")+'</div></button>'}).join("")+"</div>"}
- else if(xs==null){var M=EXL[xl].m;h+='<h3>2. Choisis ta matière</h3>'+(M.length?'<div class="grid">'+M.map(function(m){var n=0;EXT.forEach(function(t){n+=exn(xl,m[0],t[0])});return'<button class="card link" style="text-align:start;font:inherit;color:inherit" data-xs="'+m[0]+'"><div class="ic">📚</div><h3>'+aesc(m[1])+'</h3>'+(m[2]?'<span class="tag">'+aesc(m[2])+'</span> ':"")+'<span class="mut">'+n+' PDF</span></button>'}).join("")+"</div>":'<p class="mut">Les matières de ce niveau arrivent bientôt.</p>')}
- else if(xt==null){h+='<h3>3. Cours, TD, TP ou examen ?</h3><div class="grid">'+EXT.map(function(t){var n=exn(xl,xs,t[0]);return'<button class="card link" style="text-align:start;font:inherit;color:inherit" data-xt="'+t[0]+'"><div class="ic">'+t[2]+'</div><h3>'+t[1]+'</h3><div class="mut">'+t[3]+'</div><span class="ct">'+n+' PDF</span></button>'}).join("")+"</div>"}
- else{var F=EXF[xl+"|"+xs+"|"+xt]||[];h+='<h3>Tes PDF</h3>'+(F.length?F.map(function(f){return'<div class="card pdfr"><div class="ic">'+svg("doc")+'</div><div class="t"><h3>'+aesc(f[0])+'</h3>'+(f[2]?'<span class="tag">'+aesc(f[2])+'</span>':"")+'</div>'+(exok(f[1])?'<a class="btn" href="'+aesc(f[1])+'" target="_blank" rel="noopener">Ouvrir</a>':"")+"</div>"}).join(""):'<div class="card"><p class="mut" style="margin:0">Pas encore de PDF ici. Reviens bientôt.</p></div>')}
- $("#exb").innerHTML=h}
-$("#exb").onclick=function(e){var t=e.target.closest("[data-xl],[data-xs],[data-xt],[data-xr]");if(!t)return;var d=t.dataset;
- if(d.xl!=null)xl=+d.xl;else if(d.xs!=null)xs=d.xs;else if(d.xt!=null)xt=d.xt;
- else if(d.xr=="l")xl=xs=xt=null;else if(d.xr=="s")xs=xt=null;else xt=null;
- exm();window.scrollTo(0,0)};
 /* faq */
 var FQ=[["Comment m’inscrire à l’ISAMM ?","Prépare tes pièces (CIN, diplômes, photos), puis rapproche-toi de la scolarité. Dates : à vérifier chaque année."],["Où voir mon emploi du temps ?","Il est affiché par ta filière en début de semestre."],["Comment obtenir une attestation ?","Fais la demande à la scolarité avec ta carte d’étudiant."],["Comment trouver un stage ?","Regarde le forum stages & emplois, puis fais valider ta convention par l’administration."],["Comment venir au campus ?","Métro, bus ou louage : ouvre l’onglet Transport."],["Quelles licences propose l’ISAMM ?","Sept licences : Informatique et Multimédia, IOT et Systèmes Intelligents Interactifs, Big Data et Analyse de Données, Développement de Jeux vidéos (co-construite), Communication Multimédia, 3D (co-construite), et Cinéma et Audiovisuel. Demande au chatbot pour les détails d’une licence."],["Y a-t-il des mastères ?","Oui, 6 : trois mastères de recherche (Data Science and Information Retrieval, Informatique Décisionnelle et Intelligente Appliquée à la Gestion, Théorie de Multimédia, de l’Audiovisuel et du Cinéma) et trois mastères professionnels (Ingénierie des Médias, Digital Concept Art, Production et Assistanat à la Réalisation)."],["Comment contacter l’ISAMM ?","Campus Universitaire de La Manouba, CP 2010, Tunis. Téléphone : +216 71 603 498 ou +216 71 603 450. E-mail : webmaster@isa2m.rnu.tn."],["UNIBOT est-il officiel ?","C’est un prototype étudiant. En cas de doute, vérifie auprès de l’administration."]];
 $("#faqs").innerHTML=FQ.map(function(f){return"<details><summary>"+f[0]+"</summary><p>"+f[1]+"</p></details>"}).join("");
@@ -362,7 +326,7 @@ function setL(l){lang=l;var u=UI[l];document.documentElement.lang=l;document.doc
 $("#lang").onclick=function(e){if(e.target.dataset.l)setL(e.target.dataset.l)};
 $("#fab").onclick=function(){go("chatbot")};
 $("#th").onclick=function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
-trans();evs();mk();study();live();exm();setL("fr");setInterval(function(){trans();live()},20000);
+trans();evs();mk();study();live();setL("fr");setInterval(function(){trans();live()},20000);
 </script>
 </body>
 </html>
