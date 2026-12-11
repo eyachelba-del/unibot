@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>UNIBOT – Le campus de l’ISAMM dans ta poche</title>
-<meta name="claude:search" content="UNIBOT est l’application web des étudiants de l’ISAMM (Manouba, Tunisie). On y discute avec un assistant, on consulte les horaires de métro et de bus, le plan du campus, les événements, un mode révision et la FAQ, en français, anglais et arabe. Proche d’un guide de campus ou d’un portail étudiant.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Portail web pour les étudiants de l’ISAMM : chatbot, prochains métros, plan du campus, événements, cours et documents, infos sur les formations, checklist de rentrée et mode étude. Un mode étude avec IA génère cours, flashcards et quiz. Interface en français, anglais et arabe, façon application de campus.">
 <style>
 :root{--navy:#1F3A5F;--teal:#2A9D8F;--coral:#E76F51;--gold:#F4A261;--bg:#EEF2F6;--card:#fff;--ink:#222B36;--mut:#5B6B7B;--line:#D5DDE5;--soft:#F3F6F9;--tealink:#06302c;--hero:#1F3A5F;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -87,51 +85,20 @@ details{background:var(--card);border:1px solid var(--line);border-radius:16px;p
 summary{font-weight:700;cursor:pointer}details p{margin:8px 0 0;color:var(--mut)}
 .fab{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;border:0;background:var(--coral);color:#fff;font:inherit;font-weight:800;padding:14px 20px;border-radius:999px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28)}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
-
-/* ---- identité v2 ---- */
-:root{--fh:"Bricolage Grotesque","Noto Sans Arabic","Segoe UI",system-ui,sans-serif;--fb:Figtree,"Noto Sans Arabic","Segoe UI",system-ui,sans-serif;--navy:#12294A;--teal:#1E9E90;--hero:#12294A}
-body{font-family:var(--fb);font-size:16px;line-height:1.6}
-h2,h3,.hero h1,.big,.brand,.date b{font-family:var(--fh)}
-h2{font-size:30px;font-weight:800;letter-spacing:-.025em;margin:6px 0 6px}
-h3{font-weight:700;letter-spacing:-.01em}
-header{border-bottom:1px solid rgba(255,255,255,.1)}
-.brand{font-size:22px;font-weight:800;letter-spacing:-.02em;gap:10px}
-.brand svg{width:36px;height:36px;flex:none}
-.brand i{display:none}
-nav a{font-weight:600;transition:background .15s,color .15s}
-nav a:hover{background:rgba(255,255,255,.1);color:#fff}
-nav a.on{background:#fff;color:var(--navy)}
-.th{width:36px;height:36px;padding:0;display:grid;place-items:center;background:rgba(255,255,255,.12)}
-.th svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.8}
-.lang button{font-family:var(--fb)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.hero{background:var(--hero);border-radius:20px;padding:64px 40px 60px}
-.hero::after{content:"";position:absolute;right:-90px;top:-90px;bottom:auto;width:300px;height:300px;font-size:0;opacity:1;border-radius:50%;border:44px solid rgba(255,255,255,.05)}
-.hero h1{font-weight:800;letter-spacing:-.035em;line-height:1.02;font-size:clamp(36px,7vw,64px);max-width:680px}
-.hero p{font-size:18px;line-height:1.55;max-width:540px}
-.btn{font-family:var(--fb);transition:filter .15s}.btn:hover{filter:brightness(1.1)}
-.btn.g{border:1px solid rgba(255,255,255,.32);background:transparent}
-.hero .btn{padding:13px 26px}
-.card{border-radius:14px;box-shadow:none}
-.card.link:hover{transform:none;border-color:var(--teal)}
-.ic{width:42px;height:42px;border-radius:10px;background:rgba(30,158,144,.12);color:var(--teal)}
-.ic svg,.fab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.fab{display:flex;align-items:center;gap:8px;font-family:var(--fb)}
-.fab svg{width:20px;height:20px}
-footer{max-width:1080px;margin:0 auto;border-top:1px solid var(--line);padding:26px 16px 36px;text-align:start;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
-footer .fb{display:flex;align-items:center;gap:10px;font:800 18px var(--fh);color:var(--ink)}
-footer .fb svg{width:30px;height:30px}
-footer p{margin:0;max-width:460px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.bd text{font:700 15px var(--fb)}.bd.en text{font-size:12px}.bd :is(rect,path){stroke:var(--soft);stroke-width:2;stroke-linejoin:round}.bd rect{rx:8px}.bd:hover :is(rect,path),.bd.on :is(rect,path){stroke:var(--ink);stroke-width:3}.bd:focus-visible{outline:none}.bd:focus-visible :is(rect,path){stroke:#F4A261;stroke-width:4}
+ul{margin:6px 0 0;padding-inline-start:20px}li{margin:5px 0}
+.cki{display:block;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}.cki input{width:18px;height:18px;margin-inline-end:8px;accent-color:var(--teal);vertical-align:middle}
+.pbar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:14px 0 6px;border:1px solid var(--line)}#pb{height:100%;width:0;background:var(--teal);transition:.3s}
+.srch{width:100%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;padding:12px 18px;border-radius:999px;margin-bottom:10px;outline:none}.srch:focus{border-color:var(--teal)}
+.r2{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.btn[disabled]{opacity:.5;cursor:default}
+#stats .card{text-align:center}#stats .big{font-size:42px}
+/* IA */
 #src,.ti{width:100%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;padding:12px 14px;border-radius:12px}#src{resize:vertical}[hidden]{display:none!important}#tl{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}.tm{padding:10px 14px;border-radius:14px;max-width:88%;white-space:pre-wrap;line-height:1.5}.tm.u{align-self:flex-end;background:var(--navy);color:#fff}.tm.b{align-self:flex-start;background:var(--soft);border:1px solid var(--line)}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E9E90"/><stop offset="1" stop-color="#17607F"/></linearGradient></defs><symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M11 10h18a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H21l-5 4.5V26h-5a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z" fill="#fff"/><path d="M15.5 14.5v5a4.5 4.5 0 0 0 9 0v-5" fill="none" stroke="#17607F" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="10" r="3.4" fill="#F4A261"/></symbol></svg>
 <header>
- <div class="hd"><div class="brand" onclick="go('accueil')"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg>UNIBOT</div>
- <button class="th" id="th" aria-label="Thème"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="#fff"/></svg></button>
+ <div class="hd"><div class="brand" onclick="go('accueil')"><i>🤖</i>UNIBOT</div>
+ <button class="th" id="th" aria-label="Thème">🌓</button>
  <div class="lang" id="lang"><button data-l="fr" class="on">FR</button><button data-l="en">EN</button><button data-l="ar">AR</button></div></div>
  <nav id="nav"></nav>
 </header>
@@ -140,105 +107,119 @@ footer p{margin:0;max-width:460px}
  <div class="hero"><h1 id="hT"></h1><p id="hS"></p>
   <a class="btn" href="#chatbot" id="hB1"></a> <a class="btn g" href="#carte" id="hB2"></a></div>
  <div class="grid" id="live"></div>
+ <div class="grid" id="stats"></div>
  <h2 style="margin-top:28px">Tout l’ISAMM, au même endroit</h2>
  <div class="grid" id="feat"></div>
 </section>
 <section class="v" id="v-chatbot">
- <h2>Discute avec UNIBOT</h2><p class="sub">Pose ta question en texte libre ou choisis un thème. Chaque réponse indique sa source.</p>
+ <h2>💬 Discute avec UNIBOT</h2><p class="sub">Pose ta question en texte libre ou choisis un thème. Chaque réponse indique sa source.</p>
  <div class="card chat"><div id="log" aria-live="polite"></div><div class="chips" id="chips"></div>
  <div class="in"><input id="q" autocomplete="off"><button id="go" aria-label="Envoyer">➤</button></div></div>
 </section>
 <section class="v" id="v-transport">
- <h2>Transports vers le campus</h2><p class="sub">Consulte les informations de transport auprès des opérateurs officiels.</p>
- <div class="grid" id="lines"></div>
- <div class="demo">Les horaires et les perturbations peuvent changer. UNIBOT n’affiche aucun horaire non vérifié : vérifie toujours les informations auprès de l’opérateur avant ton départ.</div>
+ <h2>🚌 Transports vers le campus</h2><p class="sub">Ligne 4 du métro léger jusqu’au campus de la Manouba, prochains passages simulés selon l’heure de ton appareil.</p>
+ <div class="seg" id="dir"></div><div class="grid" id="lines"></div>
+ <div class="demo">ℹ️ Métro ligne 4 : environ toutes les 20 min, ≈ 41 min depuis Bab Saadoun jusqu’à la station Campus Universitaire (source : Rome2Rio). Les minutes affichées sont une simulation : horaires officiels sur <a href="https://www.transtu.tn" target="_blank" rel="noopener">transtu.tn</a>.</div>
 </section>
 <section class="v" id="v-carte">
- <h2>Plan du campus</h2><p class="sub">Touche un bâtiment pour savoir ce qu’il y a dedans.</p>
- <div class="card"><div class="mapw"><svg class="map" id="svg" viewBox="0 40 642 460" role="img" aria-label="Plan du campus de l’ISAMM"></svg></div>
- <div id="mc" class="row" style="margin-top:12px;flex-wrap:wrap"></div><div id="mi" style="margin-top:12px;min-height:64px"></div>
+ <h2>🗺️ Plan du campus</h2><p class="sub">Touche un bâtiment pour savoir ce qu’il y a dedans.</p>
+ <div class="card"><div class="mapw"><svg class="map" id="svg" viewBox="0 0 640 400" role="img" aria-label="Plan schématique du campus"></svg></div>
+ <div id="mi" style="margin-top:12px"></div>
  <p style="margin:12px 0 0"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=ISAMM+Manouba+Tunisie">📍 Ouvrir dans Google Maps</a></p></div>
- <div class="demo">Plan schématique, pas à l’échelle. Les salles et bureaux seront détaillés prochainement.</div>
+ <div class="demo">⚠️ Plan schématique de démonstration (pas à l’échelle). L’emplacement exact des services est à vérifier sur place.</div>
 </section>
 <section class="v" id="v-evenements">
- <h2>Événements</h2><p class="sub">Retrouve ici les annonces officielles de la vie du campus.</p>
+ <h2>🎉 Événements</h2><p class="sub">Ateliers, forums, ciné-club… ne rate plus rien.</p>
  <div class="seg" id="evf"></div><div class="grid" id="evs" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"></div>
- <div class="demo">Seuls les événements confirmés par une source officielle doivent être publiés. En l’absence d’annonce vérifiée, aucun événement n’est affiché.</div>
+ <div class="demo">⚠️ Événements fictifs pour la démonstration. Les vraies annonces viendront de l’administration.</div>
+</section>
+<section class="v" id="v-cours">
+ <h2>📄 Cours et documents</h2><p class="sub">Cours, TD, anciens sujets et mémoires de ta filière, avec recherche et favoris.</p>
+ <input class="srch" id="cs" placeholder="Rechercher un cours, une matière…" autocomplete="off">
+ <div class="seg" id="cf"></div><div class="seg" id="ct"></div><p class="mut" id="cn"></p>
+ <div class="grid" id="cl"></div>
+ <div class="demo">⚠️ Documents d’exemple pour montrer le fonctionnement. Les vrais fichiers seront ajoutés par l’administration et les enseignants.</div>
+</section>
+<section class="v" id="v-isamm">
+ <h2>🏛️ L’ISAMM en un coup d’œil</h2><p class="sub">Formations, contact et checklist de rentrée.</p>
+ <div class="grid">
+ <div class="card"><div class="ic">🎓</div><h3>Licences</h3><ul><li><b>LF</b> Sciences de l’informatique (informatique et multimédia)</li><li><b>LA</b> Cinéma et audiovisuel : direction photo, écriture et réalisation, montage, son</li><li><b>LA</b> Arts et multimédia (communication multimédia)</li></ul></div>
+ <div class="card"><div class="ic">🔬</div><h3>Masters de recherche</h3><ul><li><b>DSIR</b> Data Science and Information Retrieval</li><li><b>TMAC</b> Théorie du multimédia, de l’audiovisuel et du cinéma</li><li><b>IDIAG</b> Informatique décisionnelle (avec l’ESC)</li></ul></div>
+ <div class="card"><div class="ic">🛠️</div><h3>Masters professionnels</h3><ul><li><b>IM</b> Ingénierie des médias</li><li><b>PAR</b> Production et aide à la réalisation</li></ul><p class="mut">Un mastère spécialisé « Multimédias et arts de l’image » est aussi listé.</p></div>
+ <div class="card"><div class="ic">📞</div><h3>Contact</h3><p style="margin:0">Tél. <b>71 603 497</b><br>Campus universitaire de la Manouba, 2010<br><a href="http://www.isa2m.rnu.tn" target="_blank" rel="noopener">www.isa2m.rnu.tn</a></p></div>
+ </div>
+ <div class="demo">ℹ️ Informations tirées d’annuaires publics (universite.tn, orientini.com), masters : candidatures 2026-2027. À vérifier auprès de l’administration.</div>
+ <h2 style="margin-top:22px">✅ Checklist de rentrée</h2>
+ <div class="card"><div id="ck"></div><div class="pbar"><div id="pb"></div></div><div id="pt" class="mut"></div><p class="mut" style="margin:8px 0 0">Liste indicative : confirme les pièces exactes auprès de la scolarité.</p></div>
 </section>
 <section class="v" id="v-etudier">
- <h2>Mode étude</h2><p class="sub" id="ssub">Cours d’exemple : Initiation au web.</p>
- <div class="card" id="ai" hidden style="margin-bottom:14px"><h3>Étudie avec l’IA</h3><p class="mut" style="margin:4px 0 10px">Colle un extrait de ton cours ou écris un sujet. L’IA prépare une explication, des flashcards et un quiz, puis répond à tes questions.</p><textarea id="src" rows="5" maxlength="6000" placeholder="Ex. : les jointures SQL, le modèle MVC, la perspective en 3D…"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="gen">Générer mon cours</button><span class="mut" id="ast" role="status"></span></div></div>
-  <div class="seg" id="sm"></div><div class="card" id="sb"></div>
+ <h2>📚 Mode étude · 1ʳᵉ année</h2><p class="sub">Licence en sciences de l’informatique : choisis une matière, révise avec les flashcards, puis teste-toi.</p>
+ <div class="card" id="ai" hidden style="margin-bottom:14px"><h3>✨ Étudie avec l’IA</h3><p class="mut" style="margin:4px 0 10px">Colle un extrait de ton cours ou écris un sujet. L’IA prépare une explication, des flashcards et un quiz, puis répond à tes questions.</p><textarea id="src" rows="5" maxlength="6000" placeholder="Ex. : les jointures SQL, le modèle MVC, la perspective en 3D…"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="gen">Générer mon cours</button><span class="mut" id="ast" role="status"></span></div></div>
+ <div class="seg" id="mt"></div><div class="seg" id="sm"></div><div class="card" id="sb"></div>
+ <div class="demo">ℹ️ Matières types d’une 1ʳᵉ année de licence en informatique (d’après plusieurs programmes universitaires). À comparer avec la maquette officielle de l’ISAMM.</div>
 </section>
 <section class="v" id="v-faq">
- <h2>Questions fréquentes</h2><p class="sub">Touche une question pour lire la réponse.</p><div id="faqs"></div>
+ <h2>❓ Questions fréquentes</h2><p class="sub">Touche une question pour lire la réponse.</p><div id="faqs"></div>
 </section>
 </main>
-<footer><div class="fb"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg>UNIBOT</div><p class="mut">Projet étudiant, non officiel. En cas de doute, vérifie auprès de l’administration de l’ISAMM.<br>Campus universitaire de La Manouba, Tunis · <a href="tel:+21671603498">+216 71 603 498</a> · <a href="https://isa2m.rnu.tn" target="_blank" rel="noopener">Site officiel</a> · <a href="https://www.facebook.com/p/Institut-Sup%C3%A9rieur-des-Arts-Multim%C3%A9dia-de-la-Manouba-100063945285880/" target="_blank" rel="noopener">Facebook</a></p><p class="mut">Yassin, Rania, Abed Al Aziz et Eya · 2026-2027</p></footer>
-<button class="fab" id="fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>UNIBOT</button>
+<footer>UNIBOT · Prototype ISAMM 2026-2027 · Yassin · Rania · Abed Al Aziz · Eya</footer>
+<button class="fab" id="fab">💬 UNIBOT</button>
 <script>
 var $=function(s){return document.querySelector(s)},lang="fr";
 var UI={
-fr:{nav:["Accueil","Chatbot","Transport","Carte","Événements","Étudier","FAQ"],hT:"Ton campus, dans ta poche.",hS:"Chatbot, bus, plan, événements et révisions : tout l’ISAMM au même endroit, en français, anglais et arabe.",b1:"Parler à UNIBOT",b2:"Voir le plan",ph:"Pose ta question…",hello:"Salut ! Je suis UNIBOT 👋 Je connais l’inscription, les examens, les emplois du temps, les stages, le bus, le plan et les événements. Que veux-tu savoir ?",src:"Source à vérifier : ",fb:"Je n’ai pas encore de réponse précise. Essaie un thème ci-dessous, ou rapproche-toi de l’administration de l’ISAMM."},
-en:{nav:["Home","Chatbot","Transport","Map","Events","Study","FAQ"],hT:"Your campus, in your pocket.",hS:"Chatbot, buses, map, events and revision: all of ISAMM in one place, in French, English and Arabic.",b1:"Talk to UNIBOT",b2:"See the map",ph:"Ask your question…",hello:"Hi! I’m UNIBOT 👋 Ask me about registration, exams, timetables, internships, buses, the map or events.",src:"Source to verify: ",fb:"I don’t have a precise answer yet. Try a topic below or contact ISAMM’s administration."},
-ar:{nav:["الرئيسية","المساعد","النقل","الخريطة","الأحداث","الدراسة","أسئلة"],hT:"حرمك الجامعي في جيبك.",hS:"مساعد ذكي وحافلات وخريطة وأحداث ومراجعة: كل ما يخص المعهد في مكان واحد.",b1:"تحدث مع UNIBOT",b2:"عرض الخريطة",ph:"اكتب سؤالك…",hello:"مرحبا! أنا UNIBOT 👋 اسألني عن التسجيل والامتحانات وجداول الحصص والتربصات والحافلات والخريطة والأحداث.",src:"المصدر للتحقق: ",fb:"ليس لدي جواب دقيق بعد. جرّب أحد المواضيع أو راجع إدارة المعهد."}};
-var IDS=["accueil","chatbot","transport","carte","evenements","etudier","faq"];
+fr:{nav:["Accueil","Chatbot","Transport","Carte","Événements","Cours","L’ISAMM","Étudier","FAQ"],hT:"Ton campus, dans ta poche.",hS:"Chatbot, bus, plan, événements et révisions : tout l’ISAMM au même endroit, en français, anglais et arabe.",b1:"Parler à UNIBOT",b2:"Voir le plan",ph:"Pose ta question…",hello:"Salut ! Je suis UNIBOT 👋 Je connais l’inscription, les examens, les emplois du temps, les stages, le bus, le plan et les événements. Que veux-tu savoir ?",src:"Source à vérifier : ",fb:"Je n’ai pas encore de réponse précise. Essaie un thème ci-dessous, ou rapproche-toi de l’administration de l’ISAMM."},
+en:{nav:["Home","Chatbot","Transport","Map","Events","Courses","ISAMM","Study","FAQ"],hT:"Your campus, in your pocket.",hS:"Chatbot, buses, map, events and revision: all of ISAMM in one place, in French, English and Arabic.",b1:"Talk to UNIBOT",b2:"See the map",ph:"Ask your question…",hello:"Hi! I’m UNIBOT 👋 Ask me about registration, exams, timetables, internships, buses, the map or events.",src:"Source to verify: ",fb:"I don’t have a precise answer yet. Try a topic below or contact ISAMM’s administration."},
+ar:{nav:["الرئيسية","المساعد","النقل","الخريطة","الأحداث","الدروس","المعهد","الدراسة","أسئلة"],hT:"حرمك الجامعي في جيبك.",hS:"مساعد ذكي وحافلات وخريطة وأحداث ومراجعة: كل ما يخص المعهد في مكان واحد.",b1:"تحدث مع UNIBOT",b2:"عرض الخريطة",ph:"اكتب سؤالك…",hello:"مرحبا! أنا UNIBOT 👋 اسألني عن التسجيل والامتحانات وجداول الحصص والتربصات والحافلات والخريطة والأحداث.",src:"المصدر للتحقق: ",fb:"ليس لدي جواب دقيق بعد. جرّب أحد المواضيع أو راجع إدارة المعهد."}};
+var IDS=["accueil","chatbot","transport","carte","evenements","cours","isamm","etudier","faq"];
 function pad(n){return(n<10?"0":"")+n}
 function hm(m){return pad(Math.floor(m/60)%24)+":"+pad(m%60)}
-/* transport : aucun horaire inventé */
-function trans(){
- var official='<div class="card"><div class="ic">🚈</div><h3>Métro léger et bus</h3><p class="mut">Consulte les lignes, horaires et avis de circulation directement auprès de Transtu. Les horaires ne sont pas simulés par UNIBOT.</p><p><a class="btn" href="https://www.transtu.tn/" target="_blank" rel="noopener">Consulter le site de Transtu ↗</a></p></div>';
- var map='<div class="card"><div class="ic">📍</div><h3>Itinéraire vers l’ISAMM</h3><p class="mut">Prépare ton trajet vers le campus de La Manouba avec un service de cartographie et vérifie les conditions du trajet avant de partir.</p><p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=ISAMM+Manouba+Tunisie" target="_blank" rel="noopener">Voir l’itinéraire ↗</a></p></div>';
- var notice='<div class="card"><div class="ic">ℹ️</div><h3>Information importante</h3><p class="mut">UNIBOT ne connaît pas les prochains départs en temps réel. Ne te fie à aucun horaire qui n’est pas publié par l’opérateur officiel.</p></div>';
- $("#lines").innerHTML=official+map+notice;
-}
-/* événements : aucune date ni activité fictive */
-function evs(){
- $("#evf").innerHTML='<span class="chip on">Annonces officielles</span>';
- $("#evs").innerHTML='<div class="card"><div class="ic">📅</div><h3>Aucun événement officiel publié ici pour le moment</h3><p class="mut">Les événements seront affichés uniquement après vérification d’une annonce officielle de l’ISAMM (date, lieu et organisateur).</p><p><a class="btn" href="https://isa2m.rnu.tn" target="_blank" rel="noopener">Consulter le site officiel de l’ISAMM ↗</a></p></div>';
-}
+/* transport */
+var LN=[{n:"Métro léger · ligne 4",ic:"🚈",f:20,a:300,b:1439,d:4,t:"≈ 41 min depuis Bab Saadoun"},{n:"Bus vers la Manouba (exemple)",ic:"🚌",f:20,a:330,b:1420,d:9,t:"≈ 35 min"},{n:"Louage",ic:"🚐",f:0,t:"≈ 20 min · part quand il est plein"}];
+var dirI=0;
+function nxt(l,k){var d=new Date(),m=d.getHours()*60+d.getMinutes(),o=k?l.d:0,r=[];for(var t=l.a+o;t<=l.b+o;t+=l.f)if(t>=m){r.push(t);if(r.length==3)break}return{r:r,m:m}}
+function lbl(t,m){return t-m<=0?"maintenant":t-m<60?"dans "+(t-m)+" min":hm(t)}
+function trans(){var h="";LN.forEach(function(l){var x=l.f?nxt(l,dirI):null;h+='<div class="card"><div class="ic">'+l.ic+'</div><h3>'+l.n+'</h3><span class="tag">Trajet '+l.t+'</span>';
+ if(x)h+=x.r.length?'<div class="dep">'+x.r.map(function(t){return"<b>"+lbl(t,x.m)+"</b>"}).join("")+'</div><p class="mut">Un passage toutes les '+l.f+' min environ.</p>':'<p class="mut">Service terminé. Reprise à '+hm(l.a+(dirI?l.d:0))+'.</p>';
+ else h+='<p class="mut">Pas d’horaire fixe : arrive tôt le matin, c’est plus rapide.</p>';h+="</div>"});$("#lines").innerHTML=h;
+ $("#dir").innerHTML=["Vers le campus","Depuis le campus"].map(function(s,i){return'<button class="chip'+(i==dirI?" on":"")+'" data-i="'+i+'">'+s+"</button>"}).join("")}
+$("#dir").onclick=function(e){var i=e.target.dataset.i;if(i!=null){dirI=+i;trans();live()}};
+/* events */
+var EV=[[1,"Journée d’accueil des nouveaux","Amphi A · 09:00","Académique"],[3,"Atelier portfolio créatif","Labo multimédia · 14:00","Carrière"],[5,"Ciné-club : courts-métrages étudiants","Salle polyvalente · 18:00","Culture"],[9,"Forum stages & emplois","Hall principal · 10:00","Carrière"],[14,"Hackathon multimédia 24 h","Labo multimédia · 09:00","Académique"],[21,"Expo de fin de semestre","Galerie · 16:00","Culture"]];
+var evF="Tous",going={},MO=["JAN","FÉV","MAR","AVR","MAI","JUIN","JUIL","AOÛT","SEPT","OCT","NOV","DÉC"];
+function evd(o){var d=new Date();d.setDate(d.getDate()+o);return d}
+function evs(){$("#evf").innerHTML=["Tous","Académique","Carrière","Culture"].map(function(c){return'<button class="chip'+(c==evF?" on":"")+'" data-c="'+c+'">'+c+"</button>"}).join("");
+ $("#evs").innerHTML=EV.map(function(e,i){if(evF!="Tous"&&e[3]!=evF)return"";var d=evd(e[0]);return'<div class="card ev"><div class="date"><b>'+d.getDate()+"</b><span>"+MO[d.getMonth()]+'</span></div><div class="t"><h3>'+e[1]+'</h3><div class="mut">📍 '+e[2]+'</div><span class="tag">'+e[3]+'</span></div><button class="chip'+(going[i]?" on":"")+'" data-g="'+i+'">'+(going[i]?"✓ J’y vais":"+ J’y vais")+"</button></div>"}).join("")}
+$("#evf").onclick=function(e){if(e.target.dataset.c){evF=e.target.dataset.c;evs()}};
+$("#evs").onclick=function(e){var g=e.target.dataset.g;if(g!=null){going[g]=!going[g];evs()}};
 /* map */
-var BD=[
-["cm","Département CM","Communication Multimédia (CM) : salles et bureaux du département.","#12294A",'<path d="M31 74H228V187H175V478H31Z"/>',125,330,-90,"Entrée de gauche, ou entrée du haut."],
-["adm","Administration","Scolarité, inscriptions, attestations et certificats.","#F4A261",'<rect x="30" y="203" width="60" height="143"/>',60,275,-90,"Entrée de gauche, juste à côté."],
-["bib","Bibliothèque","Lecture, prêt d’ouvrages et postes de travail.","#17806F",'<rect x="289" y="74" width="221" height="113"/>',399,130,0,"Entrée du haut, sur la droite."],
-["im","Département IM et prépa","Informatique et Multimédia (IM) et classe préparatoire : salles et bureaux du département.","#1B4D6B",'<rect x="510" y="74" width="112" height="404"/>',566,276,-90,"Passe par la cour intérieure."],
-["amp","Amphi","Cours magistraux et conférences.","#5FD3C4",'<rect x="175" y="365" width="124" height="113"/>',237,421,0,"Accès par la cour intérieure."],
-["buv","Buvette","Pause, café et repas entre les cours.","#F7CF8E",'<rect x="367" y="365" width="143" height="113"/>',438,421,0,"Accès par la cour intérieure."]];
-var EN=[["e1","Entrée du haut","Entrée côté bibliothèque et département CM.",'<rect x="236" y="61" width="46" height="85" rx="4"/>',259,104,0],["e2","Entrée de gauche","Entrée côté administration et département CM.",'<rect x="18" y="253" width="27" height="45" rx="4"/>',31,275,-90]];
-var TC={cm:"#fff",im:"#fff",bib:"#fff",adm:"#12294A",amp:"#12294A",buv:"#12294A"};function lb(t,x,y,r,k){return'<text style="fill:'+(TC[k]||"#fff")+'" x="'+x+'" y="'+y+'" dominant-baseline="middle" transform="rotate('+r+' '+x+' '+y+')">'+t+"</text>"}
-function mapi(k){var b=BD.filter(function(x){return x[0]==k})[0],e=EN.filter(function(x){return x[0]==k})[0];[].forEach.call(document.querySelectorAll(".bd,#mc .chip"),function(g){g.classList.toggle("on",(g.dataset.k||"")==k)});
- $("#mi").innerHTML=b?"<h3>"+b[1]+'</h3><div class="mut">'+b[2]+'</div><p class="mut" style="margin:6px 0 0">Accès : '+b[8]+"</p>":e?"<h3>"+e[1]+'</h3><div class="mut">'+e[2]+"</div>":'<div class="mut">Touche un lieu sur le plan, ou choisis-le dans la liste.</div>'}
-function mk(){var s='<text x="342" y="276" style="fill:#7A8896;font-size:13px;font-weight:600" text-anchor="middle">Cour intérieure</text>';
- BD.forEach(function(b){s+='<g class="bd" data-k="'+b[0]+'" tabindex="0" role="button" aria-label="'+b[1]+'"><g fill="'+b[3]+'">'+b[4]+"</g>"+lb(b[1],b[5],b[6],b[7],b[0])+"</g>"});
- EN.forEach(function(b){s+='<g class="bd en" data-k="'+b[0]+'" tabindex="0" role="button" aria-label="'+b[1]+'"><g fill="#C8553D">'+b[3]+"</g>"+lb("Entrée",b[4],b[5],b[6])+"</g>"});
- $("#svg").innerHTML=s;
- $("#mc").innerHTML=BD.map(function(b){return'<button class="chip" data-k="'+b[0]+'">'+b[1]+"</button>"}).join("");mapi("")}
-$("#mc").onclick=function(e){var c=e.target.closest(".chip");if(c)mapi(c.dataset.k)};
+var BD=[["adm",50,50,150,90,"Administration","🏛️","Scolarité, inscriptions, attestations et certificats.","#1F3A5F"],["bib",230,40,140,80,"Bibliothèque","📖","Salles de lecture, prêt d’ouvrages, postes de travail.","#2A9D8F"],["amp",400,50,170,90,"Amphithéâtres","🎓","Cours magistraux et conférences.","#1F3A5F"],["lab",50,180,170,90,"Labos multimédia","🖥️","Postes créatifs, montage, 3D et web.","#E76F51"],["caf",260,190,120,70,"Cafétéria","☕","Pause, repas et discussions entre cours.","#C77D2E"],["exp",410,180,160,90,"Galerie & studio","🎬","Expos étudiantes, tournage et son.","#E76F51"]];
+function mapi(k){var b=BD.filter(function(x){return x[0]==k})[0];[].forEach.call(document.querySelectorAll(".bd"),function(g){g.classList.toggle("on",g.dataset.k==k)});
+ $("#mi").innerHTML=b?'<h3>'+b[6]+" "+b[5]+'</h3><div class="mut">'+b[7]+"</div>":k=="arr"?'<h3>🚏 Arrêt de bus et métro</h3><div class="mut">À quelques minutes de l’entrée. <a href="#transport">Voir les horaires</a></div>':'<h3>🚪 Entrée principale</h3><div class="mut">Présente ta carte d’étudiant à l’accueil.</div>'}
+function mk(){var s='<rect x="270" y="270" width="60" height="75" fill="#c9d3dd" opacity=".6"/><rect x="0" y="340" width="640" height="40" fill="#8b99a8"/><path d="M0 360H640" stroke="#fff" stroke-dasharray="14 10" stroke-width="3"/>';
+ BD.forEach(function(b){s+='<g class="bd" data-k="'+b[0]+'" tabindex="0" role="button" aria-label="'+b[5]+'"><rect x="'+b[1]+'" y="'+b[2]+'" width="'+b[3]+'" height="'+b[4]+'" rx="14" fill="'+b[8]+'"/><text x="'+(b[1]+b[3]/2)+'" y="'+(b[2]+b[4]/2+5)+'">'+b[6]+" "+b[5]+"</text></g>"});
+ s+='<g class="bd" data-k="ent" tabindex="0" role="button" aria-label="Entrée"><rect x="285" y="312" width="30" height="26" rx="8" fill="#2A9D8F"/><text x="300" y="305">🚪 Entrée</text></g><g class="bd" data-k="arr" tabindex="0" role="button" aria-label="Arrêt"><rect x="545" y="300" width="60" height="34" rx="10" fill="#E76F51"/><text x="575" y="292">🚏 Arrêt</text></g><text x="320" y="392" style="fill:#5B6B7B;font-size:12px">Plan schématique non contractuel</text>';
+ $("#svg").innerHTML=s;mapi("ent")}
 $("#svg").onclick=function(e){var g=e.target.closest(".bd");if(g)mapi(g.dataset.k)};
 $("#svg").onkeydown=function(e){if(e.key=="Enter"){var g=e.target.closest(".bd");if(g)mapi(g.dataset.k)}};
 /* home */
-function live(){$("#live").innerHTML='<div class="card link" data-go="transport"><span class="tag">Transport</span><div class="big" style="font-size:22px">Horaires officiels</div><div class="mut">Consulte les informations de Transtu</div></div><div class="card link" data-go="evenements"><span class="tag">Événements</span><div class="big" style="font-size:22px">Annonces vérifiées</div><div class="mut">Aucun événement non confirmé n’est affiché</div></div><div class="card link" data-go="chatbot"><span class="tag">Demande à UNIBOT</span><div class="big" style="font-size:22px">« Comment organiser mes révisions ? »</div><div class="mut">Pose ta question à l’assistant</div></div>'}
-var IC={chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',bus:'<path d="M8 6v6M15 6v6M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.2-.8.2-1.6 0-2.4l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>',map:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>'};function svg(k){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>'}
-var FT=[["chat","Chatbot intelligent","Réponses par thèmes ou en texte libre, avec la source.","chatbot"],["bus","Transports","Liens vers les informations officielles.","transport"],["map","Plan du campus","Retrouve chaque bâtiment en un clic.","carte"],["cal","Événements","Annonces officielles vérifiées.","evenements"],["book","Mode étude","Explications, flashcards et quiz.","etudier"],["help","FAQ","Les questions que tout le monde pose.","faq"]];
-$("#feat").innerHTML=FT.map(function(f){return'<div class="card link" data-go="'+f[3]+'"><div class="ic">'+svg(f[0])+"</div><h3>"+f[1]+'</h3><div class="mut">'+f[2]+"</div></div>"}).join("");
+function live(){var x=nxt(LN[0],0),e=EV[0];$("#live").innerHTML='<div class="card link" data-go="transport"><span class="tag">🚈 Prochain métro</span><div class="big">'+(x.r.length?lbl(x.r[0],x.m):"Demain")+'</div><div class="mut">Vers le campus · horaires démo</div></div><div class="card link" data-go="evenements"><span class="tag">🎉 Prochain événement</span><div class="big" style="font-size:22px">'+e[1]+'</div><div class="mut">'+evd(e[0]).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+'</div></div><div class="card link" data-go="chatbot"><span class="tag">💬 Demande à UNIBOT</span><div class="big" style="font-size:22px">« Quand ont lieu les examens ? »</div><div class="mut">Réponse + source en 2 secondes</div></div>'}
+var FT=[["💬","Chatbot intelligent","Réponses par thèmes ou en texte libre, avec la source.","chatbot"],["🚈","Métro ligne 4","Prochains passages vers le campus.","transport"],["🗺️","Plan du campus","Retrouve chaque bâtiment en un clic.","carte"],["🎉","Événements","Agenda, filtres et bouton « J’y vais ».","evenements"],["📄","Cours et documents","Recherche, filtres et favoris.","cours"],["🏛️","L’ISAMM","Formations, contact, checklist de rentrée.","isamm"],["📚","Mode étude","36 flashcards et quiz sur 6 matières.","etudier"],["❓","FAQ","Les questions que tout le monde pose.","faq"]];
+$("#feat").innerHTML=FT.map(function(f){return'<div class="card link" data-go="'+f[3]+'"><div class="ic">'+f[0]+"</div><h3>"+f[1]+'</h3><div class="mut">'+f[2]+"</div></div>"}).join("");
 document.addEventListener("click",function(e){var c=e.target.closest("[data-go]");if(c)go(c.dataset.go)});
 /* chat */
 var TP=[
-{k:["informatique et multim"],c:"Licence IM",a:"La licence Informatique et Multimédia (IM) couvre la programmation, la conception, les systèmes d’exploitation, les bases de données, les technologies multimédia, les sites web, la réalité virtuelle et augmentée, les réseaux et les animations 2D/3D. Elle vise le développement web et mobile, le numérique multimédia et l’insertion professionnelle.",s:"Site officiel de l’ISAMM"},
-{k:["licence","formation","filiere","filière","specialite","spécialité"],c:"Licences",a:"L’ISAMM propose 7 licences :\n• Informatique et Multimédia (IM)\n• IOT et Systèmes Intelligents Interactifs\n• Big Data et Analyse de Données\n• Co-construite en Développement de Jeux vidéos\n• Communication Multimédia (CM)\n• Co-construite 3D\n• Cinéma et Audiovisuel\nDis-moi laquelle t’intéresse.",s:"Site officiel de l’ISAMM"},
-{k:["master","mastere","mpro"],c:"Mastères",a:"Mastères de recherche :\n• Data Science and Information Retrieval\n• Informatique Décisionnelle et Intelligente Appliquée à la Gestion\n• Théorie de Multimédia, de l’Audiovisuel et du Cinéma\nMastères professionnels :\n• Ingénierie des Médias\n• Digital Concept Art\n• Production et Assistanat à la Réalisation",s:"Site officiel de l’ISAMM"},
-{k:["departement","département"],c:"Départements",a:"L’ISAMM compte 3 départements : Informatique, Multimédia, et Cinéma et Audiovisuel.",s:"Site officiel de l’ISAMM"},
-{k:["contact","telephone","téléphone","adresse","email","mail","joindre"],c:"Contact",a:"Campus Universitaire de La Manouba, CP 2010, Tunis.\nTéléphone : +216 71 603 498 ou +216 71 603 450\nE-mail : webmaster@isa2m.rnu.tn",s:"Site officiel de l’ISAMM"},
 {k:["inscri","registr","تسجيل","document","certificat","attestation"],c:"Inscription",a:"Pour t’inscrire, prépare : ta CIN, tes diplômes ou relevés de notes, des photos d’identité et le reçu de paiement des droits. Dépose le tout à la scolarité. Les dates changent chaque année.",s:"Scolarité de l’ISAMM",g:"carte",gl:"📍 Voir l’administration"},
 {k:["examen","exam","امتحان","calendrier","resultat","note"],c:"Examens",a:"Le calendrier des examens est affiché au panneau officiel de l’ISAMM et publié par l’administration. Pense à vérifier ta salle et ton horaire la veille.",s:"Panneau d’affichage / site de l’ISAMM"},
 {k:["emploi","temps","horaire de cours","timetable","schedule","salle","جدول"],c:"Emplois du temps",a:"Les emplois du temps sont publiés par ta filière au début de chaque semestre. Les changements de salle sont annoncés par affichage.",s:"Affichage de ta filière"},
 {k:["stage","intern","convention","تربص"],c:"Stages",a:"Pour un stage : trouve une structure d’accueil, fais signer ta convention par l’administration, puis suis ton encadrant. Le forum stages & emplois est un bon point de départ.",s:"Service des stages de l’ISAMM",g:"evenements",gl:"🎉 Voir les événements"},
-{k:["campus","vie","club","biblio","cafet","manger","library"],c:"Vie du campus",a:"Au campus : bibliothèque, buvette, amphi, administration et départements. Le plan t’aide à tout retrouver.",s:"Vie estudiantine de l’ISAMM",g:"carte",gl:"🗺️ Ouvrir le plan"},
-{k:["bus","metro","transport","louage","train","حافلة","venir","arriver"],c:"Bus et métro",a:"Je ne dispose pas d’horaires de transport vérifiés en temps réel. Consulte le site officiel de Transtu avant ton départ.",s:"Transtu — https://www.transtu.tn",g:"transport",gl:"🚌 Informations transport"},
-{k:["event","evenement","événement","atelier","forum","hackathon","ciné","cine","sortie","فعالية"],c:"Événements",a:"Je n’ai pas d’annonce officielle vérifiée à te communiquer pour le moment. Consulte le site officiel de l’ISAMM pour les annonces à jour.",s:"Site officiel de l’ISAMM — https://isa2m.rnu.tn",g:"evenements",gl:"🎉 Voir les annonces"},
-{k:["plan","carte","map","ou est","où est","situe","خريطة"],c:"Plan du campus",a:"Voici le plan interactif : touche un bâtiment pour voir ce qu’il contient.",s:"Plan du campus",g:"carte",gl:"🗺️ Ouvrir le plan"},
-{k:["quiz","flashcard","reviser","réviser","cours","etud","révis"],c:"Mode étude",a:"Dans le mode étude, tu lis une explication, tu révises avec des flashcards et tu te testes avec un quiz.",s:"Contenus pédagogiques du prototype",g:"etudier",gl:"📚 Étudier"},
+{k:["campus","vie","club","biblio","cafet","manger","library"],c:"Vie du campus",a:"Au campus : bibliothèque, cafétéria, labos multimédia, galerie d’expo et clubs étudiants. Le plan t’aide à tout retrouver.",s:"Vie estudiantine de l’ISAMM",g:"carte",gl:"🗺️ Ouvrir le plan"},
+{k:["bus","metro","transport","louage","train","حافلة","venir","arriver"],c:"Bus et métro",f:function(){var x=nxt(LN[0],0),y=nxt(LN[1],0);return"Prochain métro (ligne 4, station Campus Universitaire) : "+(x.r.length?lbl(x.r[0],x.m):"demain matin")+".\nProchain bus : "+(y.r.length?lbl(y.r[0],y.m):"demain matin")+"."},s:"Horaires de démonstration, à confirmer auprès de Transtu",g:"transport",gl:"🚌 Tous les horaires"},
+{k:["event","evenement","événement","atelier","forum","hackathon","ciné","cine","sortie","فعالية"],c:"Événements",f:function(){return"À venir :\n"+EV.slice(0,3).map(function(e){return"• "+evd(e[0]).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" — "+e[1]}).join("\n")},s:"Agenda de démonstration",g:"evenements",gl:"🎉 Tout l’agenda"},
+{k:["plan","carte","map","ou est","où est","situe","خريطة"],c:"Plan du campus",a:"Voici le plan interactif : touche un bâtiment pour voir ce qu’il contient.",s:"Plan schématique de démonstration",g:"carte",gl:"🗺️ Ouvrir le plan"},
+{k:["quiz","flashcard","reviser","réviser","etud","révis","matiere","matière","algorithm","algebre","analyse","probabilit"],c:"Mode étude",a:"Le mode étude propose 36 flashcards et un quiz sur 6 matières de 1ʳᵉ année : algorithmique, architecture, analyse, algèbre, probabilités, web et bases de données.",s:"Matières types de 1ʳᵉ année en informatique, à comparer à la maquette officielle",g:"etudier",gl:"📚 Étudier"},
+{k:["cours","document","pdf","sujet","memoire","mémoire","support","papier"],c:"Cours et documents",a:"Retrouve les cours, TD, anciens sujets et mémoires de ta filière dans la page Cours, avec recherche et favoris.",s:"Documents des enseignants (exemples pour le prototype)",g:"cours",gl:"📄 Ouvrir les cours"},
+{k:["formation","licence","master","mastere","mastère","filiere","filière","diplome","diplôme"],c:"Formations",a:"L’ISAMM propose 3 licences (informatique et multimédia ; cinéma et audiovisuel ; arts et multimédia) et plusieurs masters de recherche et professionnels.",s:"Annuaires universite.tn et orientini.com, à vérifier",g:"isamm",gl:"🏛️ Voir les formations"},
+{k:["contact","telephone","téléphone","appeler","adresse","site officiel","joindre"],c:"Contact",a:"Téléphone : 71 603 497.\nSite : www.isa2m.rnu.tn\nAdresse : Campus universitaire de la Manouba, 2010.",s:"Annuaires universite.tn, à vérifier auprès de l’administration",g:"isamm",gl:"📞 Voir la page ISAMM"},
 {k:["salut","bonjour","hello","hi","مرحبا","salam","slm","hey"],c:"",a:"Salut ! 👋 Dis-moi ce que tu cherches : inscription, examens, bus, plan ou événements ?",s:""}];
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function find(q){q=norm(q);for(var i=0;i<TP.length;i++)for(var j=0;j<TP[i].k.length;j++)if(q.indexOf(norm(TP[i].k[j]))>-1)return TP[i];return null}
@@ -269,23 +250,49 @@ async function ask(q){
 }
 $("#go").onclick=function(){ask($("#q").value);$("#q").value=""};
 $("#q").onkeydown=function(e){if(e.key=="Enter")$("#go").click()};
-$("#chips").innerHTML=TP.slice(0,8).map(function(t,i){return'<button class="chip" data-i="'+i+'">'+t.c+"</button>"}).join("");
+$("#chips").innerHTML=TP.map(function(t,i){return t.c?'<button class="chip" data-i="'+i+'">'+t.c+"</button>":""}).join("");
 $("#chips").onclick=function(e){var i=e.target.dataset.i;if(i!=null)ask(TP[i].c)};
 /* study */
-var FC=[["HTML ?","Le langage qui structure le contenu d’une page web."],["CSS ?","Le langage qui gère l’apparence : couleurs, polices, mise en page."],["JavaScript ?","Le langage qui rend la page interactive."],["Responsive ?","Un site qui s’adapte à la taille de l’écran."]];
-var QZ=[["Quel langage structure une page web ?",["HTML","CSS","JPEG"],0],["Quelle balise crée un lien ?",["<p>","<a>","<img>"],1],["Que veut dire « responsive » ?","Très rapide|Hors ligne|S’adapte à l’écran".split("|"),2],["Qui rend une page interactive ?",["JavaScript","HTML seul","Le logo"],0]];
-var sm=0,ci=0,fl=0,qi=0,sc=0,lock=0;
-var SM=null,AI="",SRC="",TH=[],busy=0;
+var MAT=[
+{n:"Algorithmique",ic:"🧩",c:[["Qu’est-ce qu’un algorithme ?","Une suite finie d’instructions non ambiguës qui résout un problème."],["À quoi sert une boucle « Pour » ?","À répéter des instructions un nombre de fois connu à l’avance."],["« Tant que » ou « Répéter » : quelle différence ?","« Tant que » teste avant d’entrer ; « Répéter » s’exécute au moins une fois."],["Qu’est-ce qu’un tableau ?","Une structure qui range plusieurs valeurs du même type, accessibles par un indice."],["Complexité d’une recherche linéaire sur n éléments ?","O(n) : on peut tout parcourir."],["Complexité d’une recherche dichotomique ?","O(log n), à condition que le tableau soit trié."]]},
+{n:"Architecture",ic:"🖥️",c:[["Que signifie « bit » ?","La plus petite unité d’information : 0 ou 1."],["Combien de bits dans un octet ?","8 bits."],["Quel est le rôle du processeur (CPU) ?","Exécuter les instructions des programmes."],["Qu’est-ce que la RAM ?","Une mémoire rapide et volatile : elle se vide quand on éteint l’ordinateur."],["Combien vaut 1010 en binaire ?","10 en décimal."],["Que fait l’ALU ?","Elle effectue les calculs arithmétiques et logiques."]]},
+{n:"Analyse",ic:"📈",c:[["Dérivée de x² ?","2x."],["Dérivée de sin(x) ?","cos(x)."],["Dérivée de ln(x) ?","1/x."],["Limite de 1/x quand x tend vers +∞ ?","0."],["Quand f est-elle continue en a ?","Quand la limite de f en a est égale à f(a)."],["Une primitive de 2x ?","x² + C, où C est une constante."]]},
+{n:"Algèbre",ic:"🧮",c:[["Qu’est-ce qu’une matrice carrée ?","Une matrice avec autant de lignes que de colonnes."],["Quand peut-on multiplier A par B ?","Quand le nombre de colonnes de A égale le nombre de lignes de B."],["Déterminant de la matrice [a b ; c d] ?","ad − bc."],["Quand une matrice carrée est-elle inversible ?","Quand son déterminant est différent de zéro."],["Que fait la matrice identité ?","Elle est neutre pour la multiplication : A × I = A."],["Que veut dire « vecteurs indépendants » ?","Aucun ne s’écrit comme combinaison linéaire des autres."]]},
+{n:"Probabilités",ic:"🎲",c:[["Moyenne d’une série ?","La somme des valeurs divisée par leur nombre."],["Qu’est-ce que la médiane ?","La valeur qui partage la série ordonnée en deux moitiés égales."],["Qu’est-ce que le mode ?","La valeur la plus fréquente."],["Probabilité d’un événement certain ?","1."],["P(A ou B) si A et B sont incompatibles ?","P(A) + P(B)."],["Que mesure la variance ?","La moyenne des carrés des écarts à la moyenne."]]},
+{n:"Web et BD",ic:"🌐",c:[["À quoi sert HTML ?","À structurer le contenu d’une page web."],["À quoi sert CSS ?","À gérer l’apparence : couleurs, polices, mise en page."],["À quoi sert JavaScript ?","À rendre la page interactive."],["Qu’est-ce que SQL ?","Le langage pour interroger et gérer une base de données."],["Qu’est-ce qu’une clé primaire ?","Un attribut qui identifie chaque ligne de façon unique."],["Quelle commande SQL lit des données ?","SELECT."]]}];
+var mi=0,sm=0,ci=0,fl=0,qi=0,sc=0,lock=0,known={},QS=[];
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
+function mkq(){var m=MAT[mi];if(m.qz){QS=m.qz.map(function(q){return{q:q[0],o:q[1],a:q[2]}});return}var all=m.c;QS=all.map(function(c,i){var o=shuf(all.filter(function(x,j){return j!=i}).map(function(x){return x[1]})).slice(0,3);o.push(c[1]);o=shuf(o);return{q:c[0],o:o,a:o.indexOf(c[1])}})}
+function kc(){return Object.keys(known[mi]||{}).filter(function(k){return known[mi][k]}).length}
+function study(){var m=MAT[mi],b=$("#sb"),md=[[0,"Flashcards"],[1,"Quiz"]];if(m.exp)md.push([2,"Explication"]);if(SM)md.push([3,"Question"]);if(!md.some(function(x){return x[0]==sm}))sm=0;
+ $("#mt").innerHTML=MAT.map(function(x,k){return'<button class="chip'+(k==mi?" on":"")+'" data-x="'+k+'">'+x.ic+" "+x.n+"</button>"}).join("");
+ $("#sm").innerHTML=md.map(function(x){return'<button class="chip'+(x[0]==sm?" on":"")+'" data-m="'+x[0]+'">'+x[1]+"</button>"}).join("");
+ if(sm==2){b.innerHTML=m.exp;return}
+ if(sm==3){tut();return}
+ if(sm==0){var n=kc();b.innerHTML='<div class="pbar"><div style="height:100%;width:'+(n/m.c.length*100)+'%;background:var(--teal);transition:.3s"></div></div><p class="mut" style="margin:0 0 10px">'+n+" / "+m.c.length+" maîtrisées · carte "+(ci+1)+" sur "+m.c.length+'</p><button class="fc'+(fl?" back":"")+'" id="fcb">'+esc(m.c[ci][fl])+'</button><p class="mut" style="text-align:center;margin:6px 0 0">'+(fl?"Réponse":"Question")+' · touche la carte pour la retourner</p><div class="row"><button class="chip" data-a="prev">← Précédente</button><button class="chip" data-a="rev">😕 À revoir</button><button class="chip" data-a="ok">✅ Je sais</button><button class="chip" data-a="next">Suivante →</button></div>'}
+ else if(qi>=QS.length)b.innerHTML="<h3>Score : "+sc+" / "+QS.length+" "+(sc==QS.length?"🏆":sc>=QS.length/2?"👏":"💪")+'</h3><p class="mut">'+(sc==QS.length?"Parfait, tu maîtrises "+m.n+" !":"Retourne aux flashcards puis réessaie.")+'</p><button class="btn" id="rs">Recommencer</button>';
+ else{var q=QS[qi];b.innerHTML='<p class="mut" style="margin:0">Question '+(qi+1)+" / "+QS.length+"</p><h3>"+esc(q.q)+"</h3>"+q.o.map(function(o,i){return'<button class="opt" data-o="'+i+'">'+esc(o)+"</button>"}).join("")}}
+$("#mt").onclick=function(e){if(e.target.dataset.x!=null){mi=+e.target.dataset.x;sm=0;ci=fl=qi=sc=lock=0;mkq();study()}};
+$("#sm").onclick=function(e){if(e.target.dataset.m!=null){sm=+e.target.dataset.m;ci=fl=qi=sc=lock=0;mkq();study()}};
+$("#sb").onclick=function(e){var t=e.target,a=t.dataset.a,L=MAT[mi].c.length;
+ if(t.id=="fcb"){fl=1-fl;study()}
+ else if(a){known[mi]=known[mi]||{};if(a=="ok")known[mi][ci]=true;if(a=="rev")known[mi][ci]=false;ci=a=="prev"?(ci+L-1)%L:(ci+1)%L;fl=0;study()}
+ else if(t.id=="rs"){qi=sc=lock=0;mkq();study()}
+ else if(t.dataset.o!=null&&!lock){lock=1;var ok=+t.dataset.o==QS[qi].a;if(ok)sc++;t.classList.add(ok?"ok":"ko");if(!ok)document.querySelectorAll(".opt")[QS[qi].a].classList.add("ok");setTimeout(function(){qi++;lock=0;study()},1100)}};
+mkq();
+var SM=null,SRC="",TH=[],busy=0;
 function aesc(x){return String(x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function aerr(e){var c=e&&e.code;return c=="not_granted"?"Autorise Claude pour utiliser cette fonction.":c=="rate_limited"?"Trop de demandes. Réessaie dans un instant.":"L’IA n’a pas pu répondre. Réessaie."}
 function aprompt(t){return"Tu aides des étudiants de l’ISAMM (Institut Supérieur des Arts Multimédias de la Manouba). Voici le sujet ou le cours de l’étudiant :\n\"\"\"\n"+t+"\n\"\"\"\nRéponds dans la langue de ce texte. Appuie-toi sur ce texte ; si ce n’est qu’un sujet, reste factuel et simple, sans inventer de détails sur l’ISAMM. Réponds UNIQUEMENT par un objet JSON (sans markdown) de cette forme : {\"titre\":\"titre court\",\"explication\":\"3 à 5 courts paragraphes séparés par une ligne vide\",\"cartes\":[[\"question\",\"réponse courte\"]],\"quiz\":[[\"question\",[\"choix\",\"choix\",\"choix\"],indexDeLaBonneReponse]]}. Donne 6 cartes et 5 questions de quiz à 3 choix, une seule bonne réponse (index 0 à 2), à des positions variées."}
 async function gen(){var t=$("#src").value.trim();if(t.length<8||!SM||busy)return;busy=1;$("#gen").disabled=true;$("#ast").textContent="Claude prépare ton cours… cela peut prendre jusqu’à une minute.";
  try{var d=await SM.json(aprompt(t),{modelTier:"default"});
-  var fc=(d.cartes||[]).filter(function(c){return Array.isArray(c)&&c.length>1}).slice(0,8).map(function(c){return[aesc(c[0]),aesc(c[1])]});
-  var qz=(d.quiz||[]).filter(function(q){return Array.isArray(q)&&Array.isArray(q[1])&&q[1].length>1&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length}).slice(0,6).map(function(q){return[aesc(q[0]),q[1].map(aesc),q[2]]});
+  var fc=(d.cartes||[]).filter(function(c){return Array.isArray(c)&&c.length>1}).slice(0,8).map(function(c){return[String(c[0]),String(c[1])]});
+  var qz=(d.quiz||[]).filter(function(q){return Array.isArray(q)&&Array.isArray(q[1])&&q[1].length>1&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length}).slice(0,6).map(function(q){return[String(q[0]),q[1].map(String),q[2]]});
   if(typeof d.explication!="string"||!fc.length||!qz.length)throw{code:"bad"};
-  AI="<h3>"+aesc(d.titre||"Ton cours")+"</h3>"+d.explication.split(/\n\s*\n/).map(function(x){return"<p>"+aesc(x)+"</p>"}).join("")+'<p class="mut">Généré par IA à partir de ton texte. Vérifie toujours avec ton cours.</p>';
-  FC=fc;QZ=qz;SRC=t;TH=[];sm=0;ci=fl=qi=sc=lock=0;$("#ssub").textContent="Cours généré : "+(d.titre||"ton sujet");$("#ast").textContent="Prêt. Explication, flashcards, quiz et questions sont à jour.";study()
+  var exp="<h3>"+aesc(d.titre||"Ton cours")+"</h3>"+d.explication.split(/\n\s*\n/).map(function(x){return"<p>"+aesc(x)+"</p>"}).join("")+'<p class="mut">Généré par IA à partir de ton texte. Vérifie toujours avec ton cours.</p>';
+  MAT=MAT.filter(function(x){return!x.ai});MAT.push({n:"Mon cours IA",ic:"✨",ai:1,c:fc,qz:qz,exp:exp});mi=MAT.length-1;known[mi]={};
+  SRC=t;TH=[];sm=2;ci=fl=qi=sc=lock=0;mkq();$("#ast").textContent="Prêt. Explication, flashcards, quiz et questions sont à jour.";study()
  }catch(e){$("#ast").textContent=aerr(e)}
  busy=0;$("#gen").disabled=false}
 function tut(){$("#sb").innerHTML='<div id="tl">'+(TH.length?TH.map(function(m){return'<div class="tm '+m.r+'">'+aesc(m.c)+"</div>"}).join(""):'<p class="mut">Pose une question sur ton cours. Elle sera expliquée simplement.</p>')+'</div><div class="row" style="margin-top:12px"><input class="ti" id="tq" maxlength="400" placeholder="Ta question…"><button class="btn" id="ts">Envoyer</button></div>';var l=$("#tl");l.scrollTop=l.scrollHeight}
@@ -299,16 +306,32 @@ $("#sb").addEventListener("click",function(e){if(e.target.id=="ts")tsend()});
 $("#sb").addEventListener("keydown",function(e){if(e.target.id=="tq"&&e.key=="Enter")tsend()});
 (window.claude&&claude.use?claude.use("sample"):Promise.resolve(null)).then(function(x){SM=x;if(x){$("#ai").hidden=false;study()}}).catch(function(){});
 
-function study(){$("#sm").innerHTML=["Explication","Flashcards","Quiz"].concat(SM?["Question"]:[]).map(function(s,i){return'<button class="chip'+(i==sm?" on":"")+'" data-m="'+i+'">'+s+"</button>"}).join("");var b=$("#sb");
- if(sm==0&&AI)b.innerHTML=AI;else if(sm==3)tut();else if(sm==0)b.innerHTML="<h3>Initiation au web</h3><p>Le web repose sur trois briques : <b>HTML</b> structure le contenu, <b>CSS</b> le met en forme et <b>JavaScript</b> le rend interactif. Imagine une maison : HTML = les murs, CSS = la décoration, JavaScript = l’électricité.</p>";
- else if(sm==1)b.innerHTML='<button class="fc'+(fl?" back":"")+'" id="fcb">'+FC[ci][fl]+'</button><div class="row"><span class="mut">Carte '+(ci+1)+"/"+FC.length+" · touche pour retourner</span><button class=\"btn\" id=\"nx\">Suivante</button></div>";
- else if(qi>=QZ.length)b.innerHTML="<h3>Score : "+sc+"/"+QZ.length+" "+(sc==QZ.length?"🏆":"👏")+'</h3><button class="btn" id="rs">Recommencer</button>';
- else{var q=QZ[qi];b.innerHTML="<h3>"+(qi+1)+"/"+QZ.length+" · "+q[0].replace(/</g,"&lt;")+"</h3>"+q[1].map(function(o,i){return'<button class="opt" data-o="'+i+'">'+o.replace(/</g,"&lt;")+"</button>"}).join("")}}
-$("#sm").onclick=function(e){if(e.target.dataset.m){sm=+e.target.dataset.m;ci=fl=qi=sc=lock=0;study()}};
-$("#sb").onclick=function(e){var t=e.target;if(t.id=="fcb"){fl=1-fl;study()}else if(t.id=="nx"){ci=(ci+1)%FC.length;fl=0;study()}else if(t.id=="rs"){qi=sc=lock=0;study()}
- else if(t.dataset.o!=null&&!lock){lock=1;var ok=+t.dataset.o==QZ[qi][2];if(ok)sc++;t.classList.add(ok?"ok":"ko");if(!ok)document.querySelectorAll(".opt")[QZ[qi][2]].classList.add("ok");setTimeout(function(){qi++;lock=0;study()},1100)}};
+/* docs */
+var FIL={INFO:"Informatique & multimédia",CINE:"Cinéma & audiovisuel",ARTS:"Arts & multimédia"},TI={"Cours":"📘","TD":"✏️","Examen":"📝","Mémoire":"🎓"};
+var DOCS=[["Algorithmique : introduction","INFO","Cours","S1","Algorithmique",""],["Architecture des ordinateurs","INFO","Cours","S1","Architecture",""],["Analyse 1 : fonctions et dérivées","INFO","Cours","S1","Analyse",""],["Algèbre 1 : matrices","INFO","TD","S1","Algèbre",""],["Probabilités et statistique descriptive","INFO","Cours","S2","Probabilités",""],["Sujet d’examen : algorithmique","INFO","Examen","S1","Algorithmique",""],["Bases de données et web","INFO","Cours","S2","Web et BD",""],["Mémoire : modèle et consignes","INFO","Mémoire","S6","Projet",""],["Écriture de scénario","CINE","Cours","S2","Scénario",""],["Montage vidéo : les bases","CINE","TD","S2","Montage",""],["Prise de son en tournage","CINE","Cours","S3","Son",""],["Histoire du cinéma","CINE","Cours","S1","Culture",""],["Direction photo : lumière","CINE","Cours","S4","Image",""],["Communication multimédia","ARTS","Cours","S2","Communication",""],["Design graphique : atelier","ARTS","TD","S3","Design",""],["Théories de l’image","ARTS","Cours","S4","Culture",""]];
+var dq="",dF="Toutes",dT="Tous",fav={};
+function docs(){var h="",n=0;
+ $("#cf").innerHTML=["Toutes","INFO","CINE","ARTS","⭐ Favoris"].map(function(c){return'<button class="chip'+(c==dF?" on":"")+'" data-f="'+c+'">'+(FIL[c]||c)+"</button>"}).join("");
+ $("#ct").innerHTML=["Tous","Cours","TD","Examen","Mémoire"].map(function(c){return'<button class="chip'+(c==dT?" on":"")+'" data-t="'+c+'">'+c+"</button>"}).join("");
+ var q=norm(dq);
+ DOCS.forEach(function(d,i){if(dF=="⭐ Favoris"?!fav[i]:(dF!="Toutes"&&d[1]!=dF))return;if(dT!="Tous"&&d[2]!=dT)return;if(q&&norm(d[0]+" "+d[4]).indexOf(q)<0)return;n++;
+  h+='<div class="card"><div class="ic">'+TI[d[2]]+"</div><h3>"+d[0]+'</h3><div class="mut">'+FIL[d[1]]+" · "+d[3]+" · "+d[4]+'</div><div class="r2"><span class="tag">'+d[2]+'</span><button class="chip'+(fav[i]?" on":"")+'" data-s="'+i+'" aria-label="Favori">'+(fav[i]?"⭐ Favori":"☆ Favori")+"</button>"+(d[5]?'<a class="btn" href="'+d[5]+'" target="_blank" rel="noopener">Ouvrir</a>':'<button class="btn s" disabled>Bientôt</button>')+"</div></div>"});
+ $("#cl").innerHTML=h||'<p class="mut">Aucun document trouvé.</p>';$("#cn").textContent=n+" document"+(n>1?"s":"")}
+$("#cf").onclick=function(e){if(e.target.dataset.f){dF=e.target.dataset.f;docs()}};
+$("#ct").onclick=function(e){if(e.target.dataset.t){dT=e.target.dataset.t;docs()}};
+$("#cl").onclick=function(e){var i=e.target.dataset.s;if(i!=null){fav[i]=!fav[i];docs()}};
+$("#cs").oninput=function(){dq=this.value;docs()};
+/* isamm */
+var CK=["Carte d’identité nationale (CIN)","Diplôme du baccalauréat ou relevé de notes","Photos d’identité","Reçu de paiement des droits d’inscription","Carte d’étudiant retirée","Emploi du temps de ma filière récupéré"],ck={};
+function isamm(){$("#ck").innerHTML=CK.map(function(t,i){return'<label class="cki"><input type="checkbox" data-k="'+i+'"'+(ck[i]?" checked":"")+"> "+t+"</label>"}).join("");
+ var n=CK.filter(function(t,i){return ck[i]}).length;$("#pb").style.width=(n/CK.length*100)+"%";$("#pt").textContent=n+" / "+CK.length+(n==CK.length?" · Dossier prêt ! 🎉":"")}
+$("#ck").onchange=function(e){ck[e.target.dataset.k]=e.target.checked;isamm()};
+/* stats */
+var ST=[[3,"licences","informatique · cinéma · arts"],[5,"masters","candidatures 2026-2027"],[36,"flashcards","6 matières de 1ʳᵉ année"],[41,"minutes","Bab Saadoun → campus (≈)"]];
+function stats(){$("#stats").innerHTML=ST.map(function(x){return'<div class="card"><div class="big" data-n="'+x[0]+'">0</div><h3>'+x[1]+'</h3><div class="mut">'+x[2]+"</div></div>"}).join("");
+ [].forEach.call(document.querySelectorAll("#stats .big"),function(el){var t=+el.dataset.n,i=0,iv=setInterval(function(){i++;el.textContent=Math.round(t*i/20);if(i>=20)clearInterval(iv)},40)})}
 /* faq */
-var FQ=[["Comment m’inscrire à l’ISAMM ?","Prépare tes pièces (CIN, diplômes, photos), puis rapproche-toi de la scolarité. Dates : à vérifier chaque année."],["Où voir mon emploi du temps ?","Il est affiché par ta filière en début de semestre."],["Comment obtenir une attestation ?","Fais la demande à la scolarité avec ta carte d’étudiant."],["Comment trouver un stage ?","Regarde le forum stages & emplois, puis fais valider ta convention par l’administration."],["Comment venir au campus ?","Métro, bus ou louage : ouvre l’onglet Transport."],["Quelles licences propose l’ISAMM ?","Sept licences : Informatique et Multimédia, IOT et Systèmes Intelligents Interactifs, Big Data et Analyse de Données, Développement de Jeux vidéos (co-construite), Communication Multimédia, 3D (co-construite), et Cinéma et Audiovisuel. Demande au chatbot pour les détails d’une licence."],["Y a-t-il des mastères ?","Oui, 6 : trois mastères de recherche (Data Science and Information Retrieval, Informatique Décisionnelle et Intelligente Appliquée à la Gestion, Théorie de Multimédia, de l’Audiovisuel et du Cinéma) et trois mastères professionnels (Ingénierie des Médias, Digital Concept Art, Production et Assistanat à la Réalisation)."],["Comment contacter l’ISAMM ?","Campus Universitaire de La Manouba, CP 2010, Tunis. Téléphone : +216 71 603 498 ou +216 71 603 450. E-mail : webmaster@isa2m.rnu.tn."],["UNIBOT est-il officiel ?","C’est un prototype étudiant. En cas de doute, vérifie auprès de l’administration."]];
+var FQ=[["Comment m’inscrire à l’ISAMM ?","Prépare tes pièces (CIN, diplômes, photos), puis rapproche-toi de la scolarité. Dates : à vérifier chaque année."],["Où voir mon emploi du temps ?","Il est affiché par ta filière en début de semestre."],["Comment obtenir une attestation ?","Fais la demande à la scolarité avec ta carte d’étudiant."],["Comment trouver un stage ?","Regarde le forum stages & emplois, puis fais valider ta convention par l’administration."],["Comment venir au campus ?","Métro, bus ou louage : ouvre l’onglet Transport."],["UNIBOT est-il officiel ?","C’est un prototype étudiant. En cas de doute, vérifie auprès de l’administration."]];
 $("#faqs").innerHTML=FQ.map(function(f){return"<details><summary>"+f[0]+"</summary><p>"+f[1]+"</p></details>"}).join("");
 /* nav + lang */
 function go(id){location.hash=id;show(id)}
@@ -320,7 +343,7 @@ function setL(l){lang=l;var u=UI[l];document.documentElement.lang=l;document.doc
 $("#lang").onclick=function(e){if(e.target.dataset.l)setL(e.target.dataset.l)};
 $("#fab").onclick=function(){go("chatbot")};
 $("#th").onclick=function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
-trans();evs();mk();study();live();setL("fr");
+trans();evs();mk();study();live();docs();isamm();stats();setL("fr");setInterval(function(){trans();live()},20000);
 </script>
 </body>
 </html>
