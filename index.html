@@ -149,9 +149,9 @@ footer p{margin:0;max-width:460px}
  <div class="in"><input id="q" autocomplete="off"><button id="go" aria-label="Envoyer">➤</button></div></div>
 </section>
 <section class="v" id="v-transport">
- <h2>Transports vers le campus</h2><p class="sub">Les prochains passages, calculés en direct selon l’heure de ton appareil.</p>
- <div class="seg" id="dir"></div><div class="grid" id="lines"></div>
- <div class="demo">⚠️ Horaires de démonstration pour le prototype. À confirmer auprès de l’opérateur (Transtu) avant de t’y fier.</div>
+ <h2>Transports vers le campus</h2><p class="sub">Consulte les informations de transport auprès des opérateurs officiels.</p>
+ <div class="grid" id="lines"></div>
+ <div class="demo">Les horaires et les perturbations peuvent changer. UNIBOT n’affiche aucun horaire non vérifié : vérifie toujours les informations auprès de l’opérateur avant ton départ.</div>
 </section>
 <section class="v" id="v-carte">
  <h2>Plan du campus</h2><p class="sub">Touche un bâtiment pour savoir ce qu’il y a dedans.</p>
@@ -161,9 +161,9 @@ footer p{margin:0;max-width:460px}
  <div class="demo">Plan schématique, pas à l’échelle. Les salles et bureaux seront détaillés prochainement.</div>
 </section>
 <section class="v" id="v-evenements">
- <h2>Événements</h2><p class="sub">Ateliers, forums, ciné-club… ne rate plus rien.</p>
+ <h2>Événements</h2><p class="sub">Retrouve ici les annonces officielles de la vie du campus.</p>
  <div class="seg" id="evf"></div><div class="grid" id="evs" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"></div>
- <div class="demo">⚠️ Événements fictifs pour la démonstration. Les vraies annonces viendront de l’administration.</div>
+ <div class="demo">Seuls les événements confirmés par une source officielle doivent être publiés. En l’absence d’annonce vérifiée, aucun événement n’est affiché.</div>
 </section>
 <section class="v" id="v-etudier">
  <h2>Mode étude</h2><p class="sub" id="ssub">Cours d’exemple : Initiation au web.</p>
@@ -185,24 +185,18 @@ ar:{nav:["الرئيسية","المساعد","النقل","الخريطة","ال
 var IDS=["accueil","chatbot","transport","carte","evenements","etudier","faq"];
 function pad(n){return(n<10?"0":"")+n}
 function hm(m){return pad(Math.floor(m/60)%24)+":"+pad(m%60)}
-/* transport */
-var LN=[{n:"Métro léger",ic:"🚈",f:12,a:330,b:1320,d:4,t:"≈ 25 min"},{n:"Bus Tunis Centre ↔ Manouba",ic:"🚌",f:20,a:360,b:1290,d:9,t:"≈ 35 min"},{n:"Louage",ic:"🚐",f:0,t:"≈ 20 min · part quand il est plein"}];
-var dirI=0;
-function nxt(l,k){var d=new Date(),m=d.getHours()*60+d.getMinutes(),o=k?l.d:0,r=[];for(var t=l.a+o;t<=l.b+o;t+=l.f)if(t>=m){r.push(t);if(r.length==3)break}return{r:r,m:m}}
-function lbl(t,m){return t-m<=0?"maintenant":t-m<60?"dans "+(t-m)+" min":hm(t)}
-function trans(){var h="";LN.forEach(function(l){var x=l.f?nxt(l,dirI):null;h+='<div class="card"><div class="ic">'+l.ic+'</div><h3>'+l.n+'</h3><span class="tag">Trajet '+l.t+'</span>';
- if(x)h+=x.r.length?'<div class="dep">'+x.r.map(function(t){return"<b>"+lbl(t,x.m)+"</b>"}).join("")+'</div><p class="mut">Un passage toutes les '+l.f+' min environ.</p>':'<p class="mut">Service terminé. Reprise à '+hm(l.a+(dirI?l.d:0))+'.</p>';
- else h+='<p class="mut">Pas d’horaire fixe : arrive tôt le matin, c’est plus rapide.</p>';h+="</div>"});$("#lines").innerHTML=h;
- $("#dir").innerHTML=["Vers le campus","Depuis le campus"].map(function(s,i){return'<button class="chip'+(i==dirI?" on":"")+'" data-i="'+i+'">'+s+"</button>"}).join("")}
-$("#dir").onclick=function(e){var i=e.target.dataset.i;if(i!=null){dirI=+i;trans();live()}};
-/* events */
-var EV=[[1,"Journée d’accueil des nouveaux","Amphi A · 09:00","Académique"],[3,"Atelier portfolio créatif","Labo multimédia · 14:00","Carrière"],[5,"Ciné-club : courts-métrages étudiants","Salle polyvalente · 18:00","Culture"],[9,"Forum stages & emplois","Hall principal · 10:00","Carrière"],[14,"Hackathon multimédia 24 h","Labo multimédia · 09:00","Académique"],[21,"Expo de fin de semestre","Galerie · 16:00","Culture"]];
-var evF="Tous",going={},MO=["JAN","FÉV","MAR","AVR","MAI","JUIN","JUIL","AOÛT","SEPT","OCT","NOV","DÉC"];
-function evd(o){var d=new Date();d.setDate(d.getDate()+o);return d}
-function evs(){$("#evf").innerHTML=["Tous","Académique","Carrière","Culture"].map(function(c){return'<button class="chip'+(c==evF?" on":"")+'" data-c="'+c+'">'+c+"</button>"}).join("");
- $("#evs").innerHTML=EV.map(function(e,i){if(evF!="Tous"&&e[3]!=evF)return"";var d=evd(e[0]);return'<div class="card ev"><div class="date"><b>'+d.getDate()+"</b><span>"+MO[d.getMonth()]+'</span></div><div class="t"><h3>'+e[1]+'</h3><div class="mut">📍 '+e[2]+'</div><span class="tag">'+e[3]+'</span></div><button class="chip'+(going[i]?" on":"")+'" data-g="'+i+'">'+(going[i]?"✓ J’y vais":"+ J’y vais")+"</button></div>"}).join("")}
-$("#evf").onclick=function(e){if(e.target.dataset.c){evF=e.target.dataset.c;evs()}};
-$("#evs").onclick=function(e){var g=e.target.dataset.g;if(g!=null){going[g]=!going[g];evs()}};
+/* transport : aucun horaire inventé */
+function trans(){
+ var official='<div class="card"><div class="ic">🚈</div><h3>Métro léger et bus</h3><p class="mut">Consulte les lignes, horaires et avis de circulation directement auprès de Transtu. Les horaires ne sont pas simulés par UNIBOT.</p><p><a class="btn" href="https://www.transtu.tn/" target="_blank" rel="noopener">Consulter le site de Transtu ↗</a></p></div>';
+ var map='<div class="card"><div class="ic">📍</div><h3>Itinéraire vers l’ISAMM</h3><p class="mut">Prépare ton trajet vers le campus de La Manouba avec un service de cartographie et vérifie les conditions du trajet avant de partir.</p><p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=ISAMM+Manouba+Tunisie" target="_blank" rel="noopener">Voir l’itinéraire ↗</a></p></div>';
+ var notice='<div class="card"><div class="ic">ℹ️</div><h3>Information importante</h3><p class="mut">UNIBOT ne connaît pas les prochains départs en temps réel. Ne te fie à aucun horaire qui n’est pas publié par l’opérateur officiel.</p></div>';
+ $("#lines").innerHTML=official+map+notice;
+}
+/* événements : aucune date ni activité fictive */
+function evs(){
+ $("#evf").innerHTML='<span class="chip on">Annonces officielles</span>';
+ $("#evs").innerHTML='<div class="card"><div class="ic">📅</div><h3>Aucun événement officiel publié ici pour le moment</h3><p class="mut">Les événements seront affichés uniquement après vérification d’une annonce officielle de l’ISAMM (date, lieu et organisateur).</p><p><a class="btn" href="https://isa2m.rnu.tn" target="_blank" rel="noopener">Consulter le site officiel de l’ISAMM ↗</a></p></div>';
+}
 /* map */
 var BD=[
 ["cm","Département CM","Communication Multimédia (CM) : salles et bureaux du département.","#12294A",'<path d="M31 74H228V187H175V478H31Z"/>',125,330,-90,"Entrée de gauche, ou entrée du haut."],
@@ -224,9 +218,9 @@ $("#mc").onclick=function(e){var c=e.target.closest(".chip");if(c)mapi(c.dataset
 $("#svg").onclick=function(e){var g=e.target.closest(".bd");if(g)mapi(g.dataset.k)};
 $("#svg").onkeydown=function(e){if(e.key=="Enter"){var g=e.target.closest(".bd");if(g)mapi(g.dataset.k)}};
 /* home */
-function live(){var x=nxt(LN[0],0),e=EV[0];$("#live").innerHTML='<div class="card link" data-go="transport"><span class="tag">Prochain métro</span><div class="big">'+(x.r.length?lbl(x.r[0],x.m):"Demain")+'</div><div class="mut">Vers le campus · horaires démo</div></div><div class="card link" data-go="evenements"><span class="tag">Prochain événement</span><div class="big" style="font-size:22px">'+e[1]+'</div><div class="mut">'+evd(e[0]).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+'</div></div><div class="card link" data-go="chatbot"><span class="tag">Demande à UNIBOT</span><div class="big" style="font-size:22px">« Quand ont lieu les examens ? »</div><div class="mut">Réponse + source en 2 secondes</div></div>'}
+function live(){$("#live").innerHTML='<div class="card link" data-go="transport"><span class="tag">Transport</span><div class="big" style="font-size:22px">Horaires officiels</div><div class="mut">Consulte les informations de Transtu</div></div><div class="card link" data-go="evenements"><span class="tag">Événements</span><div class="big" style="font-size:22px">Annonces vérifiées</div><div class="mut">Aucun événement non confirmé n’est affiché</div></div><div class="card link" data-go="chatbot"><span class="tag">Demande à UNIBOT</span><div class="big" style="font-size:22px">« Comment organiser mes révisions ? »</div><div class="mut">Pose ta question à l’assistant</div></div>'}
 var IC={chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',bus:'<path d="M8 6v6M15 6v6M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.2-.8.2-1.6 0-2.4l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>',map:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>'};function svg(k){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>'}
-var FT=[["chat","Chatbot intelligent","Réponses par thèmes ou en texte libre, avec la source.","chatbot"],["bus","Transports","Prochains passages vers le campus.","transport"],["map","Plan du campus","Retrouve chaque bâtiment en un clic.","carte"],["cal","Événements","Agenda, filtres et bouton « J’y vais ».","evenements"],["book","Mode étude","Explications, flashcards et quiz.","etudier"],["help","FAQ","Les questions que tout le monde pose.","faq"]];
+var FT=[["chat","Chatbot intelligent","Réponses par thèmes ou en texte libre, avec la source.","chatbot"],["bus","Transports","Liens vers les informations officielles.","transport"],["map","Plan du campus","Retrouve chaque bâtiment en un clic.","carte"],["cal","Événements","Annonces officielles vérifiées.","evenements"],["book","Mode étude","Explications, flashcards et quiz.","etudier"],["help","FAQ","Les questions que tout le monde pose.","faq"]];
 $("#feat").innerHTML=FT.map(function(f){return'<div class="card link" data-go="'+f[3]+'"><div class="ic">'+svg(f[0])+"</div><h3>"+f[1]+'</h3><div class="mut">'+f[2]+"</div></div>"}).join("");
 document.addEventListener("click",function(e){var c=e.target.closest("[data-go]");if(c)go(c.dataset.go)});
 /* chat */
@@ -241,8 +235,8 @@ var TP=[
 {k:["emploi","temps","horaire de cours","timetable","schedule","salle","جدول"],c:"Emplois du temps",a:"Les emplois du temps sont publiés par ta filière au début de chaque semestre. Les changements de salle sont annoncés par affichage.",s:"Affichage de ta filière"},
 {k:["stage","intern","convention","تربص"],c:"Stages",a:"Pour un stage : trouve une structure d’accueil, fais signer ta convention par l’administration, puis suis ton encadrant. Le forum stages & emplois est un bon point de départ.",s:"Service des stages de l’ISAMM",g:"evenements",gl:"🎉 Voir les événements"},
 {k:["campus","vie","club","biblio","cafet","manger","library"],c:"Vie du campus",a:"Au campus : bibliothèque, buvette, amphi, administration et départements. Le plan t’aide à tout retrouver.",s:"Vie estudiantine de l’ISAMM",g:"carte",gl:"🗺️ Ouvrir le plan"},
-{k:["bus","metro","transport","louage","train","حافلة","venir","arriver"],c:"Bus et métro",f:function(){var x=nxt(LN[0],0),y=nxt(LN[1],0);return"Prochain métro vers le campus : "+(x.r.length?lbl(x.r[0],x.m):"demain matin")+".\nProchain bus : "+(y.r.length?lbl(y.r[0],y.m):"demain matin")+"."},s:"Horaires de démonstration, à confirmer auprès de Transtu",g:"transport",gl:"🚌 Tous les horaires"},
-{k:["event","evenement","événement","atelier","forum","hackathon","ciné","cine","sortie","فعالية"],c:"Événements",f:function(){return"À venir :\n"+EV.slice(0,3).map(function(e){return"• "+evd(e[0]).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" — "+e[1]}).join("\n")},s:"Agenda de démonstration",g:"evenements",gl:"🎉 Tout l’agenda"},
+{k:["bus","metro","transport","louage","train","حافلة","venir","arriver"],c:"Bus et métro",a:"Je ne dispose pas d’horaires de transport vérifiés en temps réel. Consulte le site officiel de Transtu avant ton départ.",s:"Transtu — https://www.transtu.tn",g:"transport",gl:"🚌 Informations transport"},
+{k:["event","evenement","événement","atelier","forum","hackathon","ciné","cine","sortie","فعالية"],c:"Événements",a:"Je n’ai pas d’annonce officielle vérifiée à te communiquer pour le moment. Consulte le site officiel de l’ISAMM pour les annonces à jour.",s:"Site officiel de l’ISAMM — https://isa2m.rnu.tn",g:"evenements",gl:"🎉 Voir les annonces"},
 {k:["plan","carte","map","ou est","où est","situe","خريطة"],c:"Plan du campus",a:"Voici le plan interactif : touche un bâtiment pour voir ce qu’il contient.",s:"Plan du campus",g:"carte",gl:"🗺️ Ouvrir le plan"},
 {k:["quiz","flashcard","reviser","réviser","cours","etud","révis"],c:"Mode étude",a:"Dans le mode étude, tu lis une explication, tu révises avec des flashcards et tu te testes avec un quiz.",s:"Contenus pédagogiques du prototype",g:"etudier",gl:"📚 Étudier"},
 {k:["salut","bonjour","hello","hi","مرحبا","salam","slm","hey"],c:"",a:"Salut ! 👋 Dis-moi ce que tu cherches : inscription, examens, bus, plan ou événements ?",s:""}];
@@ -326,7 +320,7 @@ function setL(l){lang=l;var u=UI[l];document.documentElement.lang=l;document.doc
 $("#lang").onclick=function(e){if(e.target.dataset.l)setL(e.target.dataset.l)};
 $("#fab").onclick=function(){go("chatbot")};
 $("#th").onclick=function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
-trans();evs();mk();study();live();setL("fr");setInterval(function(){trans();live()},20000);
+trans();evs();mk();study();live();setL("fr");
 </script>
 </body>
 </html>
